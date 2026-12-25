@@ -192,7 +192,7 @@ function projectCardHtml(project, sceneHtml, index = 0) {
   const siteLabel = project.siteLabel || 'Visit site';
   const siteAria = project.siteAria || `Visit the ${project.name} website`;
 
-  return `<article class="ghp-card r d${delay}" data-project="${esc(project.id)}">
+  return `<article class="ghp-card r d${delay}" data-project="${esc(project.id)}" id="project-${esc(project.id)}">
           <div class="${visual}" aria-hidden="true">
             ${statusHtml(project.status)}
             ${sceneHtml}

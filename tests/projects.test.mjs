@@ -303,13 +303,38 @@ test('Vidha explains a bounded relay without claiming unimplemented human verifi
   assert.doesNotMatch(vidha.desc, /\b(?:death|dead|estate)\b/i);
 });
 
-test('featured builds are framed around user problems and visible value', () => {
-  const html = readFileSync(join(root, 'index.html'), 'utf8');
-  assert.match(html, /Problems, turned into products\./);
-  assert.match(html, /Client work teaches me how systems fail/);
-  assert.match(html, /apply those lessons from the first design decision/);
-  assert.match(html, /make the process understandable and keep the person in control/);
+test('the product introduction connects personal needs to tools other people can use', () => {
+  const html = readIndex();
+  const intro = html.match(/<div class="gh-intro">([\s\S]*?)<\/div>/)?.[1];
+  assert.ok(intro, 'missing product introduction');
+  assert.match(intro, /first user/i);
+  assert.match(intro, /PDFs without uploading/i);
+  assert.match(intro, /offline itinerary/i);
+  assert.match(intro, /share the apps and source code/i);
   assert.doesNotMatch(html, /public experiments in AI and automation/);
+});
+
+test('the product examples link to the matching rendered cards', () => {
+  const intro = readIndex().match(/<p class="product-intro">([\s\S]*?)<\/p>/)?.[1];
+  assert.ok(intro, 'missing product examples');
+  const links = [...intro.matchAll(/<a href="#([^"]+)">([^<]+)<\/a>/g)];
+  assert.deepEqual(links.map(([, , name]) => name), ['Orifold', 'Voyalier']);
+  for (const [, id, name] of links) {
+    const product = PROJECTS.find(p => p.name === name);
+    assert.ok(product, `missing product: ${name}`);
+    assert.ok(projectCardHtml(product, '').includes(`id="${id}"`), `broken target for ${name}`);
+  }
+});
+
+test('the factory diagram keeps the agent roles and feedback readable without graphics', () => {
+  const workflow = readIndex().match(/id="software-factory">([\s\S]*?class="factory-feedback">[\s\S]*?)<\/p>/)?.[1];
+  assert.ok(workflow, 'missing factory workflow');
+  const text = workflow.replace(/<svg\b[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  assert.match(text, /Elf [^.]*tests/i);
+  assert.match(text, /Mobster [^.]*verifies/i);
+  assert.match(text, /Capo [^.]*reviews/i);
+  assert.match(text, /Delivery Supervisor [^.]*instructions/i);
+  assert.match(text, /later run checks/i);
 });
 
 test('featured product marks preserve app artwork with motion-safe fallbacks', () => {
