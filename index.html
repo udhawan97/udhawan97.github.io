@@ -1252,6 +1252,24 @@
   .gh-chart-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 16px; color: #a1a1a6; font-size: 12px; }
   .gh-chart-footer a { color: #82abec; text-decoration: underline; text-underline-offset: 3px; }
   .gh-chart-hint { display: none; color: #a1a1a6; font-size: 11px; margin-top: 10px; }
+  .gh-workflow {
+    margin-top: 24px; padding-top: 22px; border-top: 1px solid rgba(130,171,236,.2);
+    font-size: 14px; line-height: 1.55; color: #c2cad5;
+  }
+  .gh-workflow h3 { font-size: 17px; line-height: 1.35; color: #f5f5f7; }
+  .gh-workflow dl {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 16px 0;
+  }
+  .gh-workflow dt { color: #82abec; font-weight: 600; margin-bottom: 3px; }
+  .gh-workflow dd { margin: 0; }
+  .gh .gh-workflow p {
+    display: flex; gap: 10px; margin: 0; max-width: none;
+    font: inherit; color: inherit;
+  }
+  .gh-workflow svg { flex: none; margin-top: 2px; color: #82abec; }
+  @media (max-width: 760px) {
+    .gh-workflow dl { grid-template-columns: 1fr; gap: 12px; }
+  }
   @media (max-width: 900px) {
     .gh-intro { grid-template-columns: 1fr; gap: 20px; }
     .gh .gh-intro h2 { max-width: 22ch; }
@@ -3683,6 +3701,10 @@
           3× EY Bravo Award
         </span>
         <span class="edu-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM9 20h6m-5 3h4"/></svg>
+          Innovation Award — 70–80% shorter assessment turnaround
+        </span>
+        <span class="edu-pill">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/></svg>
           SAP Official Challenge Winner — 100+ submissions
         </span>
@@ -3893,6 +3915,27 @@
       <p class="gh-chart-fallback" id="gh-chart-fallback" role="status" hidden>The chart couldn’t load. Open my GitHub profile above to see contribution history.</p>
       <span class="gh-chart-hint" id="gh-chart-hint">Scroll horizontally to explore the year. Latest activity is on the right.</span>
       <div class="gh-chart-footer"><span>Contributions across my GitHub work</span><a href="https://github.com/udhawan97?tab=repositories" target="_blank" rel="noopener noreferrer">Browse repositories ↗</a></div>
+      <div class="gh-workflow">
+        <h3>My self-improving AI workflow on Astra</h3>
+        <dl>
+          <div>
+            <dt>Elf</dt>
+            <dd>Implements small improvements and runs the tests.</dd>
+          </div>
+          <div>
+            <dt>Mobster</dt>
+            <dd>Picks up unfinished work and verifies fixes after merging.</dd>
+          </div>
+          <div>
+            <dt>Capo</dt>
+            <dd>Reviews larger changes and decides what’s ready for release.</dd>
+          </div>
+        </dl>
+        <p>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 0 1 15-5l3 3m0-6v6h-6M21 13a9 9 0 0 1-15 5l-3-3m0 6v-6h6"/></svg>
+          When a task fails, my Delivery Supervisor can refine the agents’ instructions. A later run checks whether the correction worked.
+        </p>
+      </div>
     </div>
 
     <!-- Featured open-source projects -->
