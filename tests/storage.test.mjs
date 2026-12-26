@@ -26,8 +26,8 @@ const themeScript = scriptBetween(
   '// ── 2. Scroll progress bar'
 );
 const revealScript = scriptBetween(
-  '// ── 7. Scroll reveal + count-up',
-  '// ── 8–11. Enhanced interactions'
+  '// ── 7. Scroll reveal',
+  '// ── 8. Illustration replay'
 );
 const resumeScript = scriptBetween(
   '// ── 13. Nav resume dropdown',
@@ -84,9 +84,7 @@ class FakeElement {
     return this.children.get(selector) ?? null;
   }
 
-  getBoundingClientRect() {
-    return { left: 0, width: 40, bottom: 40 };
-  }
+  focus() { this.focused = true; }
 
   click() {
     this.listeners.get('click')?.({ stopPropagation() {} });
@@ -115,7 +113,6 @@ function loadPageScripts(mode, initial) {
   const iconSun = new FakeElement('icon-sun');
   const themeMeta = new FakeElement('theme-color-meta');
   const themeToggle = new FakeElement('theme-toggle');
-  const themeTip = new FakeElement('theme-tip');
   const resumeDropdown = new FakeElement('resumeDropdown');
   const resumeBtn = new FakeElement('resumeBtn');
   const resumeMenu = new FakeElement();
@@ -129,16 +126,12 @@ function loadPageScripts(mode, initial) {
     ['icon-sun', iconSun],
     ['theme-color-meta', themeMeta],
     ['theme-toggle', themeToggle],
-    ['theme-tip', themeTip],
     ['resumeDropdown', resumeDropdown],
     ['resumeBtn', resumeBtn],
   ]);
   const storage = storageFor(mode, initial);
   const observerInstances = [];
   const documentListeners = new Map();
-  const windowListeners = new Map();
-  const timeouts = [];
-
   class FakeIntersectionObserver {
     constructor(callback) {
       this.callback = callback;
@@ -167,18 +160,6 @@ function loadPageScripts(mode, initial) {
     document,
     localStorage: storage,
     IntersectionObserver: FakeIntersectionObserver,
-    performance: { now: () => 0 },
-    requestAnimationFrame() {},
-    matchMedia: () => ({ matches: false }),
-    innerWidth: 1280,
-    setTimeout(callback) {
-      timeouts.push(callback);
-      return timeouts.length;
-    },
-    clearTimeout() {},
-    addEventListener(type, listener) {
-      windowListeners.set(type, listener);
-    },
   };
   context.window = context;
 
@@ -194,23 +175,19 @@ function loadPageScripts(mode, initial) {
     iconSun,
     themeMeta,
     themeToggle,
-    themeTip,
     resumeBtn,
+    resumeMenu,
     observerInstances,
-    windowListeners,
-    timeouts,
   };
 }
 
 test('normal storage restores and persists theme state while later controllers bind', () => {
-  const page = loadPageScripts('normal', { theme: 'light', 'theme-tip-shown': '1' });
+  const page = loadPageScripts('normal', { theme: 'light' });
 
   assert.equal(page.document.documentElement.dataset.theme, 'light');
   assert.equal(page.themeToggle.getAttribute('aria-label'), 'Switch to dark mode');
-  assert.equal(page.windowListeners.has('scroll'), false,
-    'persisted theme-tip flag should skip the hint scroll flow');
   assert.ok(page.resumeBtn.listeners.has('click'));
-  assert.equal(page.observerInstances.length, 1, 'reveal observer should initialize');
+  assert.equal(page.observerInstances.length, 2, 'reveal observer should initialize');
 
   page.themeToggle.click();
 
@@ -220,24 +197,13 @@ test('normal storage restores and persists theme state while later controllers b
   assert.equal(page.themeMeta.getAttribute('content'), '#000000');
 });
 
-test('normal storage persists the theme-tip flag when the first-scroll hint appears', () => {
-  const page = loadPageScripts('normal');
-
-  assert.ok(page.windowListeners.has('scroll'));
-  page.windowListeners.get('scroll')();
-  page.timeouts.shift()();
-
-  assert.equal(page.storage.value('theme-tip-shown'), '1');
-});
-
 test('denied storage reads fail open and later controllers and reveals still bind', () => {
   const page = loadPageScripts('get-denied');
 
   assert.equal(page.document.documentElement.dataset.theme, 'dark');
   assert.equal(page.themeToggle.getAttribute('aria-label'), 'Switch to light mode');
-  assert.ok(page.windowListeners.has('scroll'), 'theme hint should retain its in-memory flow');
   assert.ok(page.resumeBtn.listeners.has('click'), 'later resume controller should bind');
-  assert.equal(page.observerInstances.length, 1, 'later reveal observer should initialize');
+  assert.equal(page.observerInstances.length, 2, 'later reveal observer should initialize');
 });
 
 test('denied storage writes do not interrupt in-memory theme and icon synchronization', () => {
@@ -251,10 +217,25 @@ test('denied storage writes do not interrupt in-memory theme and icon synchroniz
   assert.equal(page.iconSun.style.display, 'none');
   assert.equal(page.themeMeta.getAttribute('content'), '#f5f5f7');
   assert.ok(page.resumeBtn.listeners.has('click'), 'later resume controller should remain bound');
+});
 
-  page.windowListeners.get('scroll')();
-  page.timeouts.shift()();
+test('offscreen artwork pauses and resumes on re-entry', () => {
+  const { observerInstances: [, motion] } = loadPageScripts('get-denied');
+  const target = new FakeElement();
+  motion.callback([{ target, isIntersecting: false }]);
+  assert.ok(target.classList.contains('anim-paused'));
+  motion.callback([{ target, isIntersecting: true }]);
+  assert.ok(!target.classList.contains('anim-paused'));
+});
 
-  assert.equal(page.themeTip.getAttribute('aria-hidden'), 'false');
-  assert.ok(page.themeTip.classList.contains('tip-show'));
+test('the resume disclosure opens and closes with storage blocked', () => {
+  const { resumeBtn, resumeMenu } = loadPageScripts('get-denied');
+  resumeBtn.click();
+  assert.equal(resumeBtn.focused, true);
+  assert.equal(resumeBtn.getAttribute('aria-expanded'), 'true');
+  assert.equal(resumeMenu.getAttribute('aria-hidden'), 'false');
+  assert.equal(resumeMenu.inert, false);
+  resumeBtn.click();
+  assert.equal(resumeBtn.getAttribute('aria-expanded'), 'false');
+  assert.equal(resumeMenu.inert, true);
 });
