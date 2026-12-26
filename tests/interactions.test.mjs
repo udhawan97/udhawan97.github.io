@@ -247,3 +247,44 @@ test('impact disclosure synchronizes triggers, switches workstreams, closes with
   assert.equal(page.first.getAttribute('aria-expanded'), 'true');
   assert.equal(page.detailEl.getAttribute('aria-hidden'), 'false');
 });
+
+test('map redraws keep settled connectors visible and clear them when stacked', () => {
+  const mapEl = new FakeElement();
+  mapEl.querySelectorAll = () => [];
+  mapEl.querySelector = () => ({ offsetLeft: 28, offsetTop: 28 });
+  let children = [];
+  const context = createContext({
+    mapEl,
+    svgEl: {
+      replaceChildren(layer) { children = layer ? [...layer.children] : []; },
+      querySelectorAll: () => children.slice(1),
+    },
+    getLinked: () => ({ nodes: new Set(), conns: [{ from: 'role', to: 'work' }] }),
+    document: {
+      createDocumentFragment: () => new FakeElement(),
+      createElementNS: () => Object.assign(new FakeElement(), { style: {} }),
+    },
+    connections: [{ from: 'role', to: 'work' }],
+    nodeEl: id => ({ offsetLeft: id === 'role' ? 0 : 90, offsetTop: 20, offsetWidth: 50, offsetHeight: 40 }),
+    mkDot: () => new FakeElement(),
+    isMobile: () => false,
+    noMotion: false,
+    pathEls: [],
+    setTimeout: callback => callback(),
+  });
+  runInContext(scriptBetween('    let pathsAnimated = false;', '    function closeDetail(returnFocus'), context);
+  context.drawPaths();
+  assert.equal(children.length, 3);
+  assert.match(children[0].getAttribute('d'), /^M78,68 .* 118,68$/);
+  assert.ok(mapEl.classList.contains('paths-ready'));
+  context.applyHover('work');
+  context.isMobile = () => true;
+  context.drawPaths();
+  assert.equal(children.length, 0);
+  context.isMobile = () => false;
+  context.drawPaths();
+  assert.equal(children.length, 3);
+  assert.ok(mapEl.classList.contains('paths-ready'));
+  assert.equal(children[0].style.strokeDashoffset, undefined);
+  assert.ok(children[0].classList.contains('active'));
+});

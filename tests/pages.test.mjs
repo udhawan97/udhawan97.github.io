@@ -87,3 +87,11 @@ test('a failed chart shows a useful fallback without hiding the profile link', (
   assert.match(html, /id="gh-chart-fallback" role="status" hidden/);
   assert.match(html, /Open my GitHub profile above to see contribution history/);
 });
+
+test('both portraits use one smaller WebP with a JPEG fallback', () => {
+  const pictures = html.match(/<picture>\s*<source type="image\/webp" srcset="assets\/headshot\.webp">\s*<img src="assets\/headshot\.jpg"[^>]*>/g);
+  assert.equal(pictures?.length, 2);
+  const webp = readFileSync(join(root, 'assets/headshot.webp'));
+  assert.equal(webp.toString('ascii', 8, 12), 'WEBP');
+  assert.ok(webp.length < readFileSync(join(root, 'assets/headshot.jpg')).length);
+});

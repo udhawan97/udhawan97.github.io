@@ -778,17 +778,16 @@
     mask-image: linear-gradient(90deg, transparent, black 16%, black 84%, transparent);
   }
 
-  /* Cloud dashboard card texture */
-  .xp-card {
-    --card-texture: url('assets/images/cloud-dashboard-texture.webp');
+  /* Fetch the hover texture only when the timeline is in reach. */
+  @media (any-hover: hover) {
+    :where(.xp-item.visible) .xp-card::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      background: url('assets/images/cloud-dashboard-texture.webp') center / cover no-repeat;
+      opacity: 0; transition: opacity .45s var(--ease);
+      mix-blend-mode: luminosity; z-index: 0;
+    }
+    .xp-card:hover::before { opacity: .04; }
   }
-  .xp-card::before {
-    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-    background: var(--card-texture) center / cover no-repeat;
-    opacity: 0; transition: opacity .45s var(--ease);
-    mix-blend-mode: luminosity; z-index: 0;
-  }
-  .xp-card:hover::before { opacity: .04; }
   .xp-card > * { position: relative; z-index: 1; }
   /* ---------- contact FAB ---------- */
   #contact-fab {
@@ -3511,7 +3510,10 @@
 <header class="hero wrap" id="top">
   <div class="hero-glow"></div>
   <div class="hero-identity">
-    <img src="assets/headshot.jpg" alt="" width="56" height="56" decoding="async">
+    <picture>
+      <source type="image/webp" srcset="assets/headshot.webp">
+      <img src="assets/headshot.jpg" alt="" width="56" height="56" decoding="async">
+    </picture>
     <div>
       <span class="hero-name">Umang Dhawan</span>
       <a class="hero-email" href="mailto:umangdhawan97@gmail.com">Email me <span aria-hidden="true">↗</span></a>
@@ -3593,8 +3595,11 @@
   <div class="kicker r">About</div>
   <div class="about-grid">
     <figure class="portrait r d1">
-      <!-- Drop your photo at assets/headshot.jpg — placeholder shows until then -->
-      <img src="assets/headshot.jpg" alt="Umang Dhawan" width="900" height="1124" loading="lazy" decoding="async" onerror="this.outerHTML='<div class=&quot;ph&quot;>UD</div>'">
+      <!-- Both portrait placements share the same image request. -->
+      <picture>
+        <source type="image/webp" srcset="assets/headshot.webp">
+        <img src="assets/headshot.jpg" alt="Umang Dhawan" width="900" height="1124" loading="lazy" decoding="async" onerror="this.outerHTML='<div class=&quot;ph&quot;>UD</div>'">
+      </picture>
       <figcaption>EY Studio+ · Chicago</figcaption>
     </figure>
     <div class="about-copy">
@@ -4722,24 +4727,27 @@
       return dot;
     }
 
+    let pathsAnimated = false;
+    let highlightedId = null;
     function drawPaths() {
-      svgEl.innerHTML = '';
       pathEls = [];
-      mapEl.classList.remove('paths-ready');
-      if (isMobile()) return;
-      const cRect = mapEl.getBoundingClientRect();
-      svgEl.setAttribute('width',  mapEl.offsetWidth);
-      svgEl.setAttribute('height', mapEl.offsetHeight);
+      if (isMobile()) {
+        svgEl.replaceChildren();
+        return;
+      }
+      // Layout offsets stay fixed while the nodes animate into position.
+      const columns = mapEl.querySelector('.impact-cols');
+      const left = columns.offsetLeft;
+      const top = columns.offsetTop;
+      const layer = document.createDocumentFragment();
       connections.forEach((conn, ci) => {
         const fEl = nodeEl(conn.from);
         const tEl = nodeEl(conn.to);
         if (!fEl || !tEl) return;
-        const fr = fEl.getBoundingClientRect();
-        const tr = tEl.getBoundingClientRect();
-        const x1 = fr.right  - cRect.left;
-        const y1 = (fr.top + fr.bottom) / 2 - cRect.top;
-        const x2 = tr.left   - cRect.left;
-        const y2 = (tr.top + tr.bottom) / 2 - cRect.top;
+        const x1 = left + fEl.offsetLeft + fEl.offsetWidth;
+        const y1 = top + fEl.offsetTop + fEl.offsetHeight / 2;
+        const x2 = left + tEl.offsetLeft;
+        const y2 = top + tEl.offsetTop + tEl.offsetHeight / 2;
         const dx = (x2 - x1) * .42;
         const d  = `M${x1},${y1} C${x1+dx},${y1} ${x2-dx},${y2} ${x2},${y2}`;
         const p  = document.createElementNS('http://www.w3.org/2000/svg', 'path');
@@ -4747,43 +4755,35 @@
         p.setAttribute('class', 'impact-path');
         p.dataset.from = conn.from;
         p.dataset.to   = conn.to;
-        if (!noMotion) {
-          const len = p.getTotalLength();
-          p.style.strokeDasharray  = len;
-          p.style.strokeDashoffset = len;
-          // stagger idle breath so paths pulse at different phases
-          p.style.animationDelay = `${(ci * 0.34) % 3.4}s`;
-        }
-        svgEl.appendChild(p);
         pathEls.push(p);
+        layer.appendChild(p);
+        if (noMotion) return;
 
-        if (!noMotion) {
-          const dur = 2.2 + (ci % 4) * 0.35; // 2.2 – 3.25s, varied per path
-          svgEl.appendChild(mkDot(d, dur, 0,       conn.from, conn.to));
-          svgEl.appendChild(mkDot(d, dur, dur / 2, conn.from, conn.to));
+        p.style.animationDelay = `${(ci * 0.34) % 3.4}s`;
+        if (!pathsAnimated) {
+          p.setAttribute('pathLength', '1');
+          p.style.strokeDasharray = '1';
+          p.style.strokeDashoffset = '1';
         }
+        const dur = 2.2 + (ci % 4) * 0.35;
+        layer.appendChild(mkDot(d, dur, 0, conn.from, conn.to));
+        layer.appendChild(mkDot(d, dur, dur / 2, conn.from, conn.to));
       });
-    }
-
-    let pathsAnimated = false;
-    function animatePaths() {
-      if (pathsAnimated) return;
+      svgEl.replaceChildren(layer);
+      if (highlightedId) applyHover(highlightedId);
+      if (noMotion || pathsAnimated) return;
       pathsAnimated = true;
       pathEls.forEach((p, i) => {
-        if (noMotion) { p.style.strokeDashoffset = '0'; return; }
         setTimeout(() => {
-          p.style.transition       = 'stroke-dashoffset .65s cubic-bezier(.25,.1,.25,1)';
+          p.style.transition = 'stroke-dashoffset .65s cubic-bezier(.25,.1,.25,1)';
           p.style.strokeDashoffset = '0';
         }, i * 55);
       });
-      if (!noMotion) {
-        // reveal flow dots after all paths finish drawing
-        const showAt = pathEls.length * 55 + 700;
-        setTimeout(() => mapEl.classList.add('paths-ready'), showAt);
-      }
+      setTimeout(() => mapEl.classList.add('paths-ready'), pathEls.length * 55 + 700);
     }
 
     function applyHover(id) {
+      highlightedId = id;
       const { nodes, conns } = getLinked(id);
       mapEl.querySelectorAll('.impact-node').forEach(el => {
         const linked = nodes.has(el.dataset.id);
@@ -4803,6 +4803,7 @@
     }
 
     function clearHover() {
+      highlightedId = null;
       mapEl.querySelectorAll('.impact-node').forEach(el => el.classList.remove('active', 'dimmed'));
       pathEls.forEach(p => p.classList.remove('active', 'dimmed'));
       svgEl.querySelectorAll('.flow-dot').forEach(d => d.classList.remove('dot-active', 'dot-dimmed'));
@@ -4890,16 +4891,13 @@
       nodeDelay += 80;
     });
 
-    // IO: draw + animate SVG paths after node entrance animations settle
+    // Wait for the map to enter view. Only redraw if its size changes.
     const pathIo = new IntersectionObserver(entries => {
       entries.forEach(e => {
         if (!e.isIntersecting) return;
-        // Nodes animate for up to ~820ms (delay + 500ms fadeUp); wait for them to
-        // reach their final positions before measuring for path endpoints.
         const delay = noMotion ? 0 : 900;
         setTimeout(() => {
-          drawPaths();
-          animatePaths();
+          new ResizeObserver(drawPaths).observe(mapEl);
           if (!noMotion) {
             // After paths finish drawing (~1.1s), pulse ws-nodes 3× as a clickability hint.
             // Use existing entrance-stagger animationDelay values — do NOT touch them here
@@ -4923,22 +4921,6 @@
         try { e.isIntersecting ? svgEl.unpauseAnimations() : svgEl.pauseAnimations(); } catch (_) {}
       }, { threshold: 0 }).observe(mapEl);
     }
-
-    // Resize handler redraws paths with current positions
-    let rTimer;
-    window.addEventListener('resize', () => {
-      clearTimeout(rTimer);
-      rTimer = setTimeout(() => {
-        drawPaths();
-        // drawPaths re-creates each path hidden (strokeDashoffset = len). The draw-in
-        // reveal only runs once (pathsAnimated guard), so once the map has already been
-        // revealed we must show the freshly-drawn paths immediately — otherwise a resize
-        // leaves the connectors permanently invisible.
-        if (pathsAnimated && !noMotion) {
-          pathEls.forEach(p => { p.style.strokeDashoffset = '0'; });
-        }
-      }, 150);
-    });
   })();
 
   // ── 12. Nav active-section highlight on scroll ───────────────
