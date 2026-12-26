@@ -71,6 +71,14 @@ B <script>alert(1)</script> [See why](https://example.org) $& $' $$
   assert.equal(updated.split('<!-- latest issue -->').length, 2);
 });
 
+test('skip image-only answers and use the next complete written puzzle', () => {
+  const visual = issue.split('</summary>')[0] + '</summary>\n![the answer](answer.svg)\n</details>';
+  assert.throws(() => renderIssue(html, '2026-12-23', visual), /No complete/);
+  const updated = renderIssue(html, '2026-12-23', visual + '\n\n' + issue.slice(issue.indexOf('## ')));
+  assert.ok(updated.includes('Fifteen, one-five'));
+  assert.ok(!updated.includes('answer.svg'));
+});
+
 test('never roll back the date or replace a working issue with a broken one', () => {
   assert.throws(() => renderIssue(html, '2026-10-01', issue));
   assert.throws(() => renderIssue(html, '2026-12-23', issue.split('</details>')[0]));

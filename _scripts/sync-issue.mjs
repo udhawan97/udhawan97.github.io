@@ -40,7 +40,7 @@ export function renderIssue(html, date, markdown) {
   if (before.length !== 2 || after?.length !== 2 || before[0].includes(end)) throw Error('Invalid issue markers');
   const previous = after[0].match(/<time datetime="(\d{4}-\d\d-\d\d)">/)?.[1];
   if (!previous || !/^\d{4}-\d\d-\d\d$/.test(date) || date < previous) throw Error('Older or invalid issue');
-  const source = markdown.replaceAll('\r\n', '\n');
+  const source = markdown.replaceAll('\r\n', '\n').replace(/!\[[^\]\n]*\]\([^)\n]*\)|<img\b[^>]*>/gi, '');
   const title = plain(source.match(/^# (.+)$/m)?.[1] ?? '');
   if (!title || title.length > 160) throw Error('Missing or oversized issue title');
 
@@ -49,7 +49,7 @@ export function renderIssue(html, date, markdown) {
     const reveal = story.match(/<details>\s*<summary>[^<]+<\/summary>([\s\S]*?)<\/details>/);
     if (!heading || !reveal) continue;
     const prompt = story.slice(story.indexOf('\n') + 1, reveal.index)
-      .replace(/^!?\[[^\n]*?\]\([^\n]+\)\.?[ \t]*$/gm, '').trim();
+      .replace(/^\[[^\]\n]+\]\([^)\n]+\)\.?[ \t]*$/gm, '').trim();
     const answer = reveal[1].trim();
     if (!prompt || !answer || prompt.length > 1600 || answer.length > 2400 || heading.length > 140) continue;
     const label = new Date(date).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
