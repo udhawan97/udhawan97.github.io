@@ -122,6 +122,12 @@ to check locally. A missing or unusable issue, an older date or a failed test
 stops publication. Same-date corrections can refresh the preview. Visitors
 receive the saved HTML without a feed request or an additional script.
 
+If GitHub returns HTTP 503 for a newsletter file, the importer retries that
+file at the same revision after 2, 4 and 8 seconds. A longer `Retry-After`
+takes precedence. If waiting would exceed 30 seconds in total for that file,
+the run stops and the next hourly check can try again. The last published
+preview stays online.
+
 Only a changed preview gets a commit. The workflow uses the repository token
 to update `index.html` on `main` after tests, then requests and verifies a
 build from the existing Pages branch. An interrupted build can be retried by
