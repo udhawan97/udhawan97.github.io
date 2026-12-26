@@ -1372,6 +1372,31 @@
   .lesson a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
   .lesson-heading p { grid-column: 1 / -1; }
   .lesson-library { grid-area: 1 / 2; border-radius: 99px; padding: 0 16px; border: 1px solid #40547f; }
+  .latest-issue {
+    margin-top: 20px; padding: 18px 24px 8px; border-left: 3px solid #78acfa;
+    background: linear-gradient(110deg, #173052, #111c2a 74%); border-radius: 0 16px 16px 0;
+  }
+  .issue-header { display: flex; align-items: center; justify-content: space-between; gap: 0 20px; flex-wrap: wrap; }
+  .issue-header .lesson-label { display: block; letter-spacing: .06em; }
+  .issue-header h4 { margin: 5px 0 0; font-size: clamp(19px, 2.5vw, 24px); letter-spacing: -.025em; }
+  .issue-puzzle summary {
+    display: flex; align-items: center; gap: 9px; min-height: 44px; padding-block: 8px;
+    color: #a3ccff; font-size: 15px; font-weight: 600; cursor: pointer; list-style: none;
+  }
+  .issue-puzzle summary::-webkit-details-marker { display: none; }
+  .issue-puzzle summary::before {
+    content: ''; width: 7px; height: 7px; flex: none; margin: 0 4px 2px 1px;
+    border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg);
+  }
+  .issue-puzzle[open] > summary::before, .issue-puzzle details[open] > summary::before { transform: rotate(45deg); }
+  .issue-puzzle summary:hover { color: #fff; }
+  .issue-puzzle summary span { font-weight: 400; color: #d4e3f6; }
+  .issue-body { max-width: 72ch; padding: 4px 0 8px 20px; }
+  .issue-body ul { margin: 8px 0; padding-left: 22px; font-size: 15.5px; line-height: 1.65; }
+  .issue-body details[open] { padding-bottom: 8px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .issue-puzzle summary::before { transition: transform .18s var(--ease-out); }
+  }
   .lesson-example {
     display: grid; grid-template-columns: 40% minmax(0, 1fr);
     margin-top: 22px; border: 1px solid #314258; border-radius: 20px;
@@ -1401,6 +1426,7 @@
     .print-first, .print-extra { transition: transform .42s var(--ease-out); }
   }
   .lesson-text { padding: 28px 32px 12px; }
+  .lesson-text .lesson-label { margin-bottom: 6px; }
   .lesson-text h4 { font-size: clamp(21px, 2.7vw, 27px); letter-spacing: -.025em; margin: 0 0 10px; }
   .lesson fieldset { min-width: 0; margin: 14px 0 6px; border: 0; padding: 0; }
   .lesson legend { font-size: 15px; font-weight: 600; line-height: 1.5; padding: 0; }
@@ -1429,7 +1455,11 @@
     .lesson { margin-top: 32px; }
     .lesson-heading { display: block; }
     .lesson-library { border: 0; padding: 0; }
-    .lesson-example { margin-top: 8px; }
+    .latest-issue { margin-top: 8px; padding: 16px 28px 8px 14px; }
+    .issue-puzzle > summary { flex-wrap: wrap; gap: 5px 9px; border-top: 1px solid #385171; }
+    .issue-puzzle summary span { flex-basis: 100%; padding-left: 23px; }
+    .issue-body { padding-left: 0; }
+    .lesson-example { margin-top: 16px; }
     .lesson-text { padding: 18px 26px 8px 16px; }
     .retry-choices { gap: 8px; }
     .retry-choices label { padding: 10px 7px; gap: 6px; font-size: 14px; justify-content: center; }
@@ -3669,7 +3699,7 @@
     <h2 class="practice-intro">Where my<br> <strong>work lands.</strong></h2>
     <a href="#experience" class="practice-link"><span class="practice-label">For client teams</span><span class="practice-title">From SAP to EY Studio+ <span aria-hidden="true">↗</span></span><span class="practice-copy">I help teams catch risks before release and recover faster on call.</span></a>
     <a href="#github" class="practice-link"><span class="practice-label">For everyday users</span><span class="practice-title">How I build with AI <span aria-hidden="true">↗</span></span><span class="practice-copy">I build tools for problems I run into and share the code so others can adapt them.</span></a>
-    <a href="#learnings-via-graphics" class="practice-link"><span class="practice-label">For curious readers</span><span class="practice-title">Learnings via Graphics <span aria-hidden="true">↗</span></span><span class="practice-copy">I turn technical decisions into illustrated puzzles. Try one about a missing reply.</span></a>
+    <a href="#learnings-via-graphics" class="practice-link"><span class="practice-label">For curious readers</span><span class="practice-title">Learnings via Graphics <span aria-hidden="true">↗</span></span><span class="practice-copy">I turn technical decisions into illustrated puzzles. Try one from the latest issue.</span></a>
   </div>
 </header>
 
@@ -4027,6 +4057,17 @@
         <p>I use illustrated puzzles to explain engineering, science and money. Readers can test an idea before they learn its name.</p>
         <a class="lesson-library" href="https://github.com/udhawan97/learnings-via-graphics" target="_blank" rel="noopener noreferrer">Browse the library <span aria-hidden="true">↗</span></a>
       </div>
+      <div class="latest-issue">
+      <!-- latest issue -->
+      <div class="issue-header">
+        <div>
+          <span class="lesson-label">Latest issue · <time datetime="2026-12-23">December 23, 2026</time></span>
+          <h4>No reply. Should you send it again?</h4>
+        </div>
+        <a href="https://github.com/udhawan97/learnings-via-graphics/blob/main/issues/2026-12-23.md" target="_blank" rel="noopener noreferrer">Read full issue <span aria-hidden="true">↗</span></a>
+      </div>
+      <!-- /latest issue -->
+      </div>
       <div class="lesson-example">
         <figure class="print-shop" aria-hidden="true">
           <svg viewBox="0 0 380 254" fill="none">
@@ -4067,6 +4108,7 @@
           </figcaption>
         </figure>
         <div class="lesson-text">
+          <span class="lesson-label">Interactive example</span>
           <h4>One order or two?</h4>
           <p>A print shop saves your order for 15 posters, but its reply gets lost. The shop remembers each order key for 24 hours.</p>
           <fieldset>
@@ -4080,7 +4122,7 @@
             <p class="retry-same"><strong>One order, 15 posters.</strong> The shop uses the original <em>idempotency key</em> to return your receipt without printing twice.</p>
             <p class="retry-new"><strong>You could get 30 posters.</strong> A new key can look like a second order. Reusing the original key tells the shop to find the first receipt.</p>
           </div>
-          <a href="https://github.com/udhawan97/learnings-via-graphics/blob/main/issues/2026-12-23.md" target="_blank" rel="noopener noreferrer">Try both puzzles <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/udhawan97/learnings-via-graphics/blob/main/issues/2026-12-23.md" target="_blank" rel="noopener noreferrer">Print shop issue <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </article>

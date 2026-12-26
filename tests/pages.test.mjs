@@ -111,8 +111,13 @@ test('the homepage links to a working newsletter sample outside the product grid
   assert.match(sample, /One order, 15 posters[\s\S]*?idempotency key[\s\S]*?could get 30 posters/);
   assert.equal((sample.match(/href="#chicago-print"/g) || []).length, 2);
   const repo = 'https://github.com/udhawan97/learnings-via-graphics';
+  const current = sample.match(/<!-- latest issue -->([\s\S]*?)<!-- \/latest issue -->/)?.[1];
+  const date = current?.match(/<time datetime="(\d{4}-\d\d-\d\d)">/)?.[1];
+  assert.ok(date);
+  assert.match(current, /<h4>[^<]+<\/h4>/);
+  assert.ok(current.includes(`href="${repo}/blob/main/issues/${date}.md"`));
   assert.deepEqual([...sample.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m => m[1]), [
-    repo, repo + '/blob/main/issues/2026-12-23.md'
+    repo, repo + '/blob/main/issues/' + date + '.md', repo + '/blob/main/issues/2026-12-23.md'
   ]);
   assert.ok(html.indexOf(sample) < html.indexOf('<div class="ghp-grid">'));
 });

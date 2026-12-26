@@ -59,6 +59,7 @@ class Umang:
 ├── assets/headshot.jpg             ← original portrait and fallback
 ├── assets/headshot.webp            ← shared by the header and About section
 ├── _vitals/                        ← optional, separately hosted performance collector
+├── _scripts/                       ← newsletter import and publication, runs in GitHub Actions
 ├── tests/                          ← node --test, zero dependencies
 ├── Umang_Dhawan_Resume_Formal.pdf  ← the serious one (ATS-friendly)
 └── Umang_Dhawan_Resume_Modern.pdf  ← the pretty one (charts! donuts! 📊🍩)
@@ -99,6 +100,32 @@ narrow screens, and keeps a profile link available if the chart cannot load.
 Preview with
 `python3 -m http.server 8765 --bind 127.0.0.1`, then open
 [localhost:8765](http://localhost:8765).
+
+### Learnings via Graphics
+
+[Refresh newsletter issue](.github/workflows/newsletter.yml) checks the public
+[newsletter](https://github.com/udhawan97/learnings-via-graphics) hourly at
+23 minutes past the hour. To check immediately, run that workflow on `main`.
+GitHub can delay scheduled runs or [disable them after 60 days of repository
+inactivity](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
+
+Publish as usual. Link the dated `issues/YYYY-MM-DD.md` from both the newsletter
+front page and archive. The importer reads one revision and uses the newest date
+in both indexes. Give the issue a `# Title` and a `## Section · Headline`. The first
+usable puzzle needs the prompt before `<details>` and a written answer after
+`<summary>`. The preview keeps paragraphs and bullet choices as escaped text.
+Keep the question understandable without an image. The Chicago print demo is
+a separate example and stays available when the issue changes.
+
+Run `node _scripts/sync-issue.mjs`, `git diff -- index.html` and `node --test`
+to check locally. A missing or unusable issue, an older date or a failed test
+stops publication. Same-date corrections can refresh the preview. Visitors
+receive the saved HTML without a feed request or an additional script.
+
+Only a changed preview gets a commit. The workflow uses the repository token
+to update `index.html` on `main` after tests, then requests and verifies a
+build from the existing Pages branch. An interrupted build can be retried by
+running the workflow again. Review this workflow before changing Pages sources.
 
 ### Self-hosted Web Vitals
 
