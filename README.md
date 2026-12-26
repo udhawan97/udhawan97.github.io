@@ -56,7 +56,8 @@ class Umang:
 ├── assets/js/work.js               ← roles, workstreams & outcomes (impact map + case studies)
 ├── assets/js/projects.js           ← the "Featured builds" cards: data + renderer
 ├── assets/js/util.js               ← the esc() the two share (loads first)
-├── assets/headshot.jpg             ← my face
+├── assets/headshot.jpg             ← original portrait and fallback
+├── assets/headshot.webp            ← shared by the header and About section
 ├── tests/                          ← node --test, zero dependencies
 ├── Umang_Dhawan_Resume_Formal.pdf  ← the serious one (ATS-friendly)
 └── Umang_Dhawan_Resume_Modern.pdf  ← the pretty one (charts! donuts! 📊🍩)
@@ -66,6 +67,9 @@ The three scripts in `assets/js/` are plain classic scripts sharing one global
 scope — no modules, so `index.html` still opens straight from the filesystem.
 They load before the main script, which expects their markup to already be in
 the DOM. `util.js` goes first: it's the only place `esc()` may be declared.
+
+After replacing the portrait, regenerate its full-resolution WebP copy with
+`cwebp -q 90 -m 6 -sharp_yuv -metadata icc assets/headshot.jpg -o assets/headshot.webp`.
 
 ### 🧪 Tests
 
