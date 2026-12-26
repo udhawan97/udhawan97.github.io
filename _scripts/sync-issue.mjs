@@ -83,7 +83,8 @@ export async function readNewsletterFile(sha, path, request = fetch, wait = slee
   for (let attempt = 0; ; attempt++) {
     const response = await request(url, { signal: AbortSignal.timeout(15_000), redirect: 'error' });
     if (response.ok) return response.text();
-    await response.body?.cancel();
+    // A disconnected error body must not mask the HTTP status.
+    await response.body?.cancel().catch(() => {});
     if (response.status !== 503 || attempt === 3) throw Error(path + ' returned ' + response.status);
 
     const hint = response.headers.get('retry-after');

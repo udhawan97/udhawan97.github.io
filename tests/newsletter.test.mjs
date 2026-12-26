@@ -103,6 +103,14 @@ test('a 503 retries only the pinned newsletter file with a fresh timeout', async
   assert.match(warn.mock.calls[0].arguments[0], /README\.md returned 503.*retry 1\/3/);
 });
 
+test('a broken error body cannot hide a 503 or prevent a retry', async t => {
+  t.mock.method(console, 'warn', () => {});
+  const broken = new ReadableStream({ start(controller) { controller.error(Error('disconnected')); } });
+  const responses = [new Response(broken, { status: 503 }), new Response('recovered')];
+  const result = await readNewsletterFile('a'.repeat(40), 'archive.md', () => responses.shift(), () => {});
+  assert.equal(result, 'recovered');
+});
+
 test('repeated 503s stop after three retries and other HTTP failures stop immediately', async t => {
   t.mock.method(console, 'warn', () => {});
   for (const status of [503, 404, 403]) {
