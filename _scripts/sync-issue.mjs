@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
+import { setTimeout as sleep } from 'node:timers/promises';
 
 const repo = 'udhawan97/learnings-via-graphics';
 const start = '<!-- latest issue -->';
@@ -76,17 +77,31 @@ export function renderIssue(html, date, markdown) {
   throw Error('No complete newsletter puzzle found');
 }
 
+export async function readNewsletterFile(sha, path, request = fetch, wait = sleep) {
+  const url = 'https://raw.githubusercontent.com/' + repo + '/' + sha + '/' + path;
+  let remaining = 30_000; // Leave room for verification and Pages in the eight-minute job.
+  for (let attempt = 0; ; attempt++) {
+    const response = await request(url, { signal: AbortSignal.timeout(15_000), redirect: 'error' });
+    if (response.ok) return response.text();
+    await response.body?.cancel();
+    if (response.status !== 503 || attempt === 3) throw Error(path + ' returned ' + response.status);
+
+    const hint = response.headers.get('retry-after');
+    const requested = /^\d+$/.test(hint) ? Number(hint) * 1000 : Date.parse(hint) - Date.now();
+    const delay = Math.max(2000 * 2 ** attempt, requested || 0);
+    if (delay > remaining) throw Error(path + ' returned 503 with Retry-After beyond the wait budget');
+    remaining -= delay;
+    console.warn(`${path} returned 503. Retrying in ${delay} ms (retry ${attempt + 1}/3).`);
+    await wait(delay);
+  }
+}
+
 if (import.meta.main) {
   // Resolve once so a concurrent publication cannot mix two revisions.
   const sha = execFileSync('git', ['ls-remote', 'https://github.com/' + repo + '.git', 'refs/heads/main'],
     { encoding: 'utf8', timeout: 20000 }).split('\t')[0];
   if (!/^[0-9a-f]{40}$/.test(sha)) throw Error('Cannot resolve newsletter main');
-  async function read(path) {
-    const response = await fetch('https://raw.githubusercontent.com/' + repo + '/' + sha + '/' + path,
-      { signal: AbortSignal.timeout(15000), redirect: 'error' });
-    if (!response.ok) throw Error(path + ' returned ' + response.status);
-    return response.text();
-  }
+  const read = path => readNewsletterFile(sha, path);
   const date = latestDate(...await Promise.all([read('README.md'), read('archive.md')]));
   const html = readFileSync('index.html', 'utf8');
   const updated = renderIssue(html, date, await read('issues/' + date + '.md'));
