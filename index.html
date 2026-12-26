@@ -3737,7 +3737,7 @@
         </div>
         <h3>Consultant</h3>
         <div class="org">EY · Digital &amp; Emerging Technologies</div>
-        <p>I led quality engineering for an in-store ordering rollout across 100+ restaurants. On two other engagements, I tested shipping APIs under load and coordinated delivery for a federal cloud project.</p>
+        <p>I led quality engineering for an order fulfillment platform that rolled out to 100+ restaurants. On two other engagements, I tested shipping APIs under load and coordinated delivery for a federal cloud project.</p>
       </div>
     </li>
     <li class="xp-item r d2">
@@ -4624,7 +4624,7 @@
     function expand() { navEl.classList.remove('nav-shrunk'); }
     function shrink() { navEl.classList.add('nav-shrunk'); }
     function shrinkIfIdle() {
-      if (!navEl.matches(':hover') && !navEl.contains(document.activeElement)) shrink();
+      if (!scrolling && !navEl.matches(':hover') && !navEl.contains(document.activeElement)) shrink();
     }
 
     // Coarse or no-hover input has no equivalent of mouseenter, so keep every
@@ -4650,14 +4650,12 @@
 
     // Hover: expand immediately, shrink on leave (unless still scrolling)
     navEl.addEventListener('mouseenter', expand);
-    navEl.addEventListener('mouseleave', () => {
-      if (!scrolling) shrinkIfIdle();
-    });
+    navEl.addEventListener('mouseleave', shrinkIfIdle);
 
     // Focus inside nav (keyboard nav): keep expanded
     navEl.addEventListener('focusin',  expand);
     navEl.addEventListener('focusout', e => {
-      if (!navEl.contains(e.relatedTarget) && !scrolling) shrinkIfIdle();
+      if (!navEl.contains(e.relatedTarget)) shrinkIfIdle();
     });
   })();
 

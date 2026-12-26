@@ -117,6 +117,17 @@ test('coarse or no-hover navigation stays expanded after idle', () => {
   assert.equal(page.nav.classList.contains('nav-shrunk'), false);
 });
 
+test('navigation stays expanded when scrolling crosses the startup timer', () => {
+  const { nav, timers, windowListeners } = loadNav({ fineHover: true });
+  const scroll = windowListeners.get('scroll');
+  scroll();
+  timers.find(timer => timer.delay === 2000).callback();
+  scroll();
+  assert.equal(nav.classList.contains('nav-shrunk'), false);
+  timers.at(-1).callback();
+  assert.equal(nav.classList.contains('nav-shrunk'), true);
+});
+
 test('fine-hover navigation keeps compact idle behavior and expands for keyboard focus', () => {
   const idlePage = loadNav({ fineHover: true });
 
