@@ -1357,32 +1357,90 @@
 
   /* ── 14b. GitHub — featured open-source project cards (live inside dark panel) ── */
   /* A sample from the newsletter, distinct from the app gallery. */
-  .lesson {
-    display: grid; grid-template-columns: 1fr 1.25fr; align-items: start;
-    gap: 24px 40px; margin-top: 36px; scroll-margin-top: 96px; position: relative;
+  .lesson { overflow-wrap: anywhere; position: relative; margin-top: 44px; scroll-margin-top: 96px; }
+  .lesson-heading { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 16px; }
+  .lesson-label {
+    display: flex; align-items: center; gap: 9px;
+    font: 12px/1.5 var(--font-mono); color: #a3ccff; letter-spacing: .09em; text-transform: uppercase;
   }
-  .lesson-label { font: 12px/1.5 var(--font-mono); color: #a3ccff; letter-spacing: .08em; text-transform: uppercase; }
-  .lesson h3 { margin: 8px 0 12px; font-size: clamp(22px, 3vw, 28px); letter-spacing: -.025em; }
+  .lesson h3 { margin: 8px 0; font-size: clamp(23px, 3.5vw, 34px); letter-spacing: -.035em; }
   .gh .lesson p { color: #c2cad5; margin: 0; text-wrap: pretty; max-width: none; }
-  .lesson a, .lesson summary { color: #95c8ff; font-size: 15px; font-weight: 600; min-height: 44px; }
-  .lesson a { display: inline-block; text-decoration: underline; text-underline-offset: 4px; padding: 12px 0; }
-  .lesson summary { margin-top: 6px; padding: 12px 0; cursor: pointer; }
-  .lesson details[open] summary { margin-bottom: 8px; }
-  .lesson a:hover, .lesson summary:hover { color: #fff; }
+  .lesson a {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+    color: #a3ccff; font-size: 14px; font-weight: 600;
+  }
+  .lesson a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+  .lesson-heading p { grid-column: 1 / -1; }
+  .lesson-library { grid-area: 1 / 2; border-radius: 99px; padding: 0 16px; border: 1px solid #40547f; }
   .lesson-example {
-    padding: 20px 24px 10px; border: 1px solid rgba(130,171,236,.22);
-    border-radius: 18px; background: #101419;
+    display: grid; grid-template-columns: 40% minmax(0, 1fr);
+    margin-top: 22px; border: 1px solid #314258; border-radius: 20px;
+    background: #101419; overflow: hidden;
   }
-  .lesson-example h4 { font-size: 20px; letter-spacing: -.02em; margin: 0 0 8px; }
-  .lesson-example svg { float: right; width: min(30%, 106px); margin: 0 0 8px 14px; }
-  .lesson-example strong { color: #f5f5f7; }
+  .print-shop {
+    display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 290px;
+    background:
+      radial-gradient(ellipse, #265c9a88, transparent 75%),
+      linear-gradient(#79bcff0d 1px, transparent 1px) center / 28px 28px,
+      linear-gradient(90deg, #79bcff0d 1px, transparent 1px) center / 28px 28px,
+      linear-gradient(130deg, #122b49, #081422);
+  }
+  .print-shop svg { width: 100%; height: 100%; max-height: 310px; margin: auto; }
+  .print-shop figcaption {
+    padding: 0 8px 18px; color: #cae5ff; text-align: center;
+    font: 12px/1.4 var(--font-mono); letter-spacing: .03em;
+  }
+  .print-first { transform: translate(110px, 25px) rotate(-6deg); }
+  .print-extra { transform: translate(110px, 25px) rotate(6deg); }
+  .print-first, .print-extra { transform-origin: 80px 102px; }
+  .lesson-example:has(#retry-new:checked) .print-extra { transform: translate(186px, 25px) rotate(6deg); }
+  .lesson-example:has(#retry-new:checked) .print-first { transform: translate(34px, 25px) rotate(-6deg); }
+  .lesson-example:has(#retry-same:checked) .print-first,
+  .lesson-example:has(#retry-same:checked) .print-extra { transform: translate(110px, 25px); }
   @media (prefers-reduced-motion: no-preference) {
-    .lesson-example:has(details[open]) .poster { animation: printPoster .65s var(--ease-out); }
-    @keyframes printPoster { from { transform: translateY(-22px); opacity: 0; } }
+    .print-first, .print-extra { transition: transform .42s var(--ease-out); }
   }
+  .lesson-text { padding: 28px 32px 12px; }
+  .lesson-text h4 { font-size: clamp(21px, 2.7vw, 27px); letter-spacing: -.025em; margin: 0 0 10px; }
+  .lesson fieldset { min-width: 0; margin: 14px 0 6px; border: 0; padding: 0; }
+  .lesson legend { font-size: 15px; font-weight: 600; line-height: 1.5; padding: 0; }
+  .retry-choices { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .retry-choices label {
+    display: flex; flex: 1 1 6em; align-items: center; gap: 9px; cursor: pointer;
+    border-radius: 10px; padding: 10px 14px; min-height: 46px;
+    border: 1px solid #44546a; background: #182230; font-size: 15px; font-weight: 600;
+  }
+  .retry-choices input { width: 16px; height: 16px; flex: none; accent-color: #85c4ff; color-scheme: dark; }
+  .retry-choices label:is(:hover, :has(:checked)) { background: #17345a; border-color: #83bdff; }
+  .retry-choices label:has(:focus-visible) { outline: 2px solid #95c8ff; outline-offset: 3px; }
+  .gh .lesson-answer p { margin-top: 16px; border-left: 2px solid #78acfa; padding-left: 14px; }
+  .lesson-answer strong { color: #fff; }
+  .retry-same, .retry-new,
+  .lesson-example:has(:checked) .retry-start { display: none; }
+  .lesson-example:has(#retry-same:checked) .retry-same,
+  .lesson-example:has(#retry-new:checked) .retry-new { display: block; }
   @media (max-width: 880px) {
-    .lesson { grid-template-columns: 1fr; gap: 10px; }
-    .lesson-example { padding: 18px 16px 8px; }
+    .lesson-example { grid-template-columns: minmax(0, 1fr); }
+    .print-shop { min-height: 0; height: clamp(194px, 54vw, 270px); }
+    .print-shop figcaption { padding-bottom: 12px; }
+    .lesson-text { padding: 20px 18px 10px; }
+  }
+  @media (max-width: 640px) {
+    .lesson { margin-top: 32px; }
+    .lesson-heading { display: block; }
+    .lesson-library { border: 0; padding: 0; }
+    .lesson-example { margin-top: 8px; }
+    .lesson-text { padding: 18px 26px 8px 16px; }
+    .retry-choices { gap: 8px; }
+    .retry-choices label { padding: 10px 7px; gap: 6px; font-size: 14px; justify-content: center; }
+  }
+  @media (max-width: 340px) {
+    .lesson-text { padding-left: 12px; }
+    .retry-choices label { padding-inline: 4px; gap: 4px; }
+  }
+  @supports not selector(:has(*)) {
+    .retry-choices { display: none; }
+    .lesson-answer .retry-same { display: block; }
   }
   .gh-projects { margin-top: 44px; position: relative; scroll-margin-top: 96px; }
   .ghp-visual > [aria-hidden="true"] { scroll-margin-top: 96px; }
@@ -3956,34 +4014,74 @@
     </div>
 
     <article class="lesson" id="learnings-via-graphics" aria-labelledby="lesson-title">
-      <div>
-        <span class="lesson-label">Visual newsletter</span>
-        <h3 id="lesson-title">Learnings via Graphics</h3>
-        <p>I write about engineering, science and money. I start with a choice so readers can test an idea before they learn its name.</p>
-        <a href="https://github.com/udhawan97/learnings-via-graphics" target="_blank" rel="noopener noreferrer">Browse the newsletter ↗</a>
+      <div class="lesson-heading">
+        <div>
+          <span class="lesson-label">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 3h12v12a2 2 0 0 0 2 2H4a2 2 0 0 1-2-2zM14 6h4v9a2 2 0 0 1-2 2M5 7h6M5 10h6M5 13h3"/>
+            </svg>
+            Visual newsletter
+          </span>
+          <h3 id="lesson-title">Learnings via Graphics</h3>
+        </div>
+        <p>I use illustrated puzzles to explain engineering, science and money. Readers can test an idea before they learn its name.</p>
+        <a class="lesson-library" href="https://github.com/udhawan97/learnings-via-graphics" target="_blank" rel="noopener noreferrer">Browse the library <span aria-hidden="true">↗</span></a>
       </div>
       <div class="lesson-example">
-        <svg viewBox="0 0 112 102" fill="none" stroke-linejoin="round" aria-hidden="true">
-          <rect x="26" y="5" width="60" height="31" rx="4" fill="#d5e9ff" stroke="#8fbdf3"/>
-          <path d="M35 14h42m-42 6h22" stroke="#6491c6" stroke-width="2"/>
-          <rect x="5" y="27" width="102" height="44" rx="10" fill="#193961" stroke="#80b8ff" stroke-width="2"/>
-          <circle cx="92" cy="39" r="3" fill="#88e3d1"/>
-          <rect x="16" y="50" width="80" height="12" rx="4" fill="#071528" stroke="#4379b8"/>
-          <g class="poster">
-            <path d="M28 56h56l7 40H21Z" fill="#dcefff" stroke="#80b8ff"/>
-            <path d="M32 61h48l5 29H27Z" fill="#3261a0"/>
-            <circle cx="68" cy="70" r="6" fill="#ffda94"/>
-            <path d="m27 90 18-20 12 12 5-5 23 13Z" fill="#9ddafe"/>
-            <path d="m27 90 11-8 14 5 16-10 17 13Z" fill="#153a6b"/>
-          </g>
-        </svg>
-        <h4>One order or two?</h4>
-        <p>A shop saves your order for 15 posters, but the reply gets lost. It remembers order keys for a day. Five minutes later, do you retry the same order with the original key or a new one?</p>
-        <details>
-          <summary>Check your answer</summary>
-          <p><strong>Reuse the original key.</strong> The shop uses this <em>idempotency key</em> to find the first receipt. A new key could leave you with 30 posters.</p>
-          <a href="https://github.com/udhawan97/learnings-via-graphics/blob/main/issues/2026-12-23.md" target="_blank" rel="noopener noreferrer">Try both puzzles ↗</a>
-        </details>
+        <figure class="print-shop" aria-hidden="true">
+          <svg viewBox="0 0 380 254" fill="none">
+            <defs>
+              <linearGradient id="print-sky" x2="0" y2="1">
+                <stop stop-color="#174b91"/><stop offset=".54" stop-color="#66bdf2"/><stop offset="1" stop-color="#ffe0a8"/>
+              </linearGradient>
+              <pattern id="print-windows" width="5" height="7" patternUnits="userSpaceOnUse">
+                <path d="M1 1h2v3H1z" fill="#98d4ef"/>
+              </pattern>
+              <g id="chicago-print">
+                <path fill="#041021" opacity=".4" d="M-3 5h168v208H-3z"/>
+                <path fill="#fff6de" d="M0 0h160v204H0z"/>
+                <path fill="url(#print-sky)" d="M8 8h144v125H8z"/>
+                <circle cx="107" cy="69" r="32" fill="#ffd497"/>
+                <path d="M8 60h21l7-4h18M82 27h21l6-3h24m-16 27h35M8 84h144" stroke="#fff4d7" opacity=".66"/>
+                <path d="M60 46q4-1 7 3 2-5 6-5m-9 12q3-1 6 2 2-4 5-4" stroke="#143d6e" stroke-width="1.6"/>
+                <path fill="#497a9c" d="M8 92h12V77h9v14h8V68h12v30h10V85h12V75h6v14h11V66h9v14h13V57h10v30h8v-8h12v12h12v39H8z"/>
+                <path fill="#174676" d="M8 117V80h9v16h9V60h11v29h19V70h6v18h10V69h3V56h5v13h4v31h15V80h9v20h12V66h9v38h14V91h19v41H8z"/>
+                <path fill="#081e3e" d="M8 130V99h15v13h6V88h7V61h5V41h13v27h6v35h8V86h13v26h6V99h9V86h11v32h9l5-68h12l5 57h4V81h10v52H8z"/>
+                <path d="M43 42V20m9 22V20m70 33V34m10 19V34" stroke="#081e3e" stroke-width="1.8"/>
+                <path d="m121 52 13 17-15 18 17 17m-3-52-13 17 15 18-18 17" stroke="#578eb1"/>
+                <path fill="url(#print-windows)" d="M42 45h10v47H42zM28 64h6v19h-6zM70 88h9v20h-9zM98 91h7v21h-7z"/>
+                <path fill="#3382b4" d="M8 127h144v41H8z"/>
+                <path fill="#144a7b" d="M8 128h144v6h-16l-8 12h-6l-5-10h-14l-4 5h-7l-9-8H69l-8 9H50l-5 16-6-14h-7l-6-11H8z"/>
+                <path d="M8 129h144M17 138h25m5 10h28m-66 3h24m44-7h11m-30 14h62m-88 4h18m73-11h29m-23-9h20" stroke="#83d5ec" stroke-width="1.5"/>
+                <path fill="#fff2c8" d="m100 134-12 17h12zm2 3 7 14h-7zm-17 16h28l-5 3H89z"/>
+                <text x="82" y="191" font-size="16" font-weight="800" letter-spacing="4" fill="#143e6b" text-anchor="middle">CHICAGO</text>
+              </g>
+            </defs>
+            <use class="print-extra" href="#chicago-print"/>
+            <use class="print-first" href="#chicago-print"/>
+          </svg>
+          <figcaption>
+            <span class="retry-start">Print order · 15 posters</span>
+            <span class="retry-same">1 order · 15 posters</span>
+            <span class="retry-new">Up to 30 posters</span>
+          </figcaption>
+        </figure>
+        <div class="lesson-text">
+          <h4>One order or two?</h4>
+          <p>A print shop saves your order for 15 posters, but its reply gets lost. The shop remembers each order key for 24 hours.</p>
+          <fieldset>
+            <legend>Five minutes later, which key should the app use to retry?</legend>
+            <div class="retry-choices">
+              <label><input type="radio" name="retry" autocomplete="off" id="retry-same">Same key</label>
+              <label><input type="radio" name="retry" autocomplete="off" id="retry-new">New key</label>
+            </div>
+          </fieldset>
+          <div class="lesson-answer" role="status" aria-atomic="true">
+            <p class="retry-same"><strong>One order, 15 posters.</strong> The shop uses the original <em>idempotency key</em> to return your receipt without printing twice.</p>
+            <p class="retry-new"><strong>You could get 30 posters.</strong> A new key can look like a second order. Reusing the original key tells the shop to find the first receipt.</p>
+          </div>
+          <a href="https://github.com/udhawan97/learnings-via-graphics/blob/main/issues/2026-12-23.md" target="_blank" rel="noopener noreferrer">Try both puzzles <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </article>
 
