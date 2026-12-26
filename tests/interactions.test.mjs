@@ -47,6 +47,7 @@ class FakeElement {
   contains(element) { return element === this || this.children.has(element); }
   appendChild(element) { this.children.add(element); }
   focus() { this.focused = true; }
+  scrollIntoView(options) { this.scrollBlock = options.block; }
   click() { this.listeners.get('click')?.({ stopPropagation() {} }); }
   keydown(key) {
     const event = { key, defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } };
@@ -54,6 +55,30 @@ class FakeElement {
     return event;
   }
 }
+
+test('replay resets only the selected illustration’s CSS animations', () => {
+  const scene = new FakeElement();
+  const button = new FakeElement();
+  const animation = { animationName: 'oriSource', currentTime: 420 };
+  const transition = { currentTime: 120 };
+  scene.getAnimations = () => [animation, transition];
+  const panel = {
+    querySelector(selector) {
+      if (selector.startsWith('.ghp-visual')) return scene;
+      if (selector === 'h4') return { textContent: 'Orifold' };
+      return { append: el => assert.equal(el, button) };
+    },
+  };
+  runInContext(scriptBetween('// ── 8. Illustration replay', '// ── 13. Nav resume dropdown'), createContext({
+    Element: { prototype: scene },
+    document: { querySelectorAll: () => [panel], createElement: () => button },
+  }));
+  assert.equal(button.getAttribute('aria-label'), 'Replay Orifold animation');
+  button.click();
+  assert.equal(animation.currentTime, 0);
+  assert.equal(transition.currentTime, 120);
+  assert.equal(scene.scrollBlock, 'nearest');
+});
 
 const navScript = scriptBetween(
   '// ── 13b. Nav shrink/expand',
@@ -90,6 +115,17 @@ test('coarse or no-hover navigation stays expanded after idle', () => {
   for (const timer of page.timers) timer.callback();
 
   assert.equal(page.nav.classList.contains('nav-shrunk'), false);
+});
+
+test('navigation stays expanded when scrolling crosses the startup timer', () => {
+  const { nav, timers, windowListeners } = loadNav({ fineHover: true });
+  const scroll = windowListeners.get('scroll');
+  scroll();
+  timers.find(timer => timer.delay === 2000).callback();
+  scroll();
+  assert.equal(nav.classList.contains('nav-shrunk'), false);
+  timers.at(-1).callback();
+  assert.equal(nav.classList.contains('nav-shrunk'), true);
 });
 
 test('fine-hover navigation keeps compact idle behavior and expands for keyboard focus', () => {
@@ -178,6 +214,8 @@ test('impact disclosure synchronizes triggers, switches workstreams, closes with
   assert.equal(page.detailEl.getAttribute('aria-hidden'), 'false');
   assert.ok(page.detailEl.classList.contains('open'));
   assert.match(page.detailEl.innerHTML, /First workstream/);
+  assert.equal(page.detailEl.focused, true);
+  assert.equal(page.detailEl.scrollBlock, 'nearest');
 
   page.second.click();
   assert.equal(page.first.getAttribute('aria-expanded'), 'false');

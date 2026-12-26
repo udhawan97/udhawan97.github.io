@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Umang Dhawan | Senior Technology Consultant</title>
-<meta name="description" content="Umang Dhawan is a Senior Consultant at EY Studio+ specializing in AI strategy, cloud reliability, quality engineering, and enterprise technology delivery.">
+<meta name="description" content="Umang Dhawan is a Senior Consultant at EY Studio+ in Chicago. Explore his work in cloud reliability, quality engineering, contact center AI, and open-source software.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:title" content="Umang Dhawan | Senior Technology Consultant">
-<meta property="og:description" content="AI strategy, cloud reliability, and enterprise technology delivery backed by measurable outcomes.">
+<meta property="og:description" content="Umang Dhawan leads quality engineering for four cloud products at EY Studio+. Explore client results, contact center AI strategy, and independent software.">
 <meta property="og:image" content="https://udhawan97.github.io/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Umang Dhawan, Senior Technology Consultant specializing in AI, cloud, and reliability">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Umang Dhawan | Senior Technology Consultant">
-<meta name="twitter:description" content="AI strategy, cloud reliability, and enterprise technology delivery backed by measurable outcomes.">
+<meta name="twitter:description" content="Umang Dhawan leads quality engineering for four cloud products at EY Studio+. Explore client results, contact center AI strategy, and independent software.">
 <meta name="twitter:image" content="https://udhawan97.github.io/assets/og-cover.jpg">
 <meta name="twitter:image:alt" content="Umang Dhawan, Senior Technology Consultant specializing in AI, cloud, and reliability">
 <meta property="og:url" content="https://udhawan97.github.io">
@@ -92,7 +92,7 @@
    *  12. Experience cards
    *  13. GitHub panel
    *  14. Footer / Contact
-   *  15. UI Components (toast, resume notification, FAB, cursor)
+   *  15. UI Components (download toast, contact button)
    *  16. Mobile responsive overrides
    *
    *  Themes: dark (default) / light via [data-theme="light"] on <html>.
@@ -132,7 +132,6 @@
     --panel: #1d1d1f;          /* GitHub panel stays dark in both themes */
     --radius: 22px;
     --ease: cubic-bezier(.22, .8, .26, .99);
-    --scroll-signal: 0;
     color-scheme: light;
 
     /*
@@ -320,7 +319,9 @@
     z-index: 1000; will-change: transform;
   }
   /* Pause decorative keyframe animations while their section is off-screen (perf/battery) */
-  .anim-paused, .anim-paused *, .anim-paused *::before, .anim-paused *::after { animation-play-state: paused !important; }
+  .anim-paused, .anim-paused::before, .anim-paused::after, .anim-paused *, .anim-paused *::before, .anim-paused *::after {
+    animation-play-state: paused !important;
+  }
 
   /* Scroll-linked signal thread: a quiet progress spine for large screens */
   #signal-thread {
@@ -345,7 +346,7 @@
   #signal-thread::after  { bottom: 0; }
   #signal-thread span {
     position: absolute; inset: 0;
-    transform: scaleY(var(--scroll-signal));
+    transform: scaleY(0);
     transform-origin: 50% 0;
     background: linear-gradient(180deg, var(--blue), var(--blue-bright), transparent 96%);
     box-shadow: 0 0 18px rgba(41,151,255,.32);
@@ -413,7 +414,7 @@
     white-space: nowrap;
   }
   .nav-dropdown button:hover,
-  .nav-dropdown.open button { background: var(--blue); color: #fff; }
+  .nav-dropdown.open button { background: var(--blue); color: var(--bg-2); }
   .nav-chevron { font-size: 10px; transition: transform .25s var(--ease); }
   .nav-dropdown.open .nav-chevron { transform: rotate(180deg); }
   .resume-dropdown {
@@ -426,8 +427,7 @@
     z-index: 901;
   }
   .resume-dropdown-inner {
-    background: var(--glass);
-    -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+    background: var(--bg-2);
     border: 1px solid var(--glass-border);
     border-radius: 16px; padding: 6px; min-width: 168px;
     box-shadow: 0 12px 36px var(--shadow);
@@ -438,6 +438,7 @@
   }
   .resume-dropdown a {
     display: flex; align-items: center; gap: 9px;
+    min-height: 44px;
     padding: 10px 13px; border-radius: 10px;
     font-size: 13px; font-weight: 500; color: var(--ink-2);
     transition: background .18s, color .18s; white-space: nowrap;
@@ -460,7 +461,7 @@
   #topBtn {
     position: fixed; bottom: 28px; left: 28px;
     transform: translateY(16px) scale(.92);
-    opacity: 0; pointer-events: none; z-index: 900;
+    opacity: 0; visibility: hidden; pointer-events: none; z-index: 900;
     height: 46px; border-radius: 99px; padding: 0 22px; gap: 9px;
     background: var(--glass);
     -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
@@ -472,7 +473,7 @@
                 background .3s var(--ease), color .3s var(--ease), box-shadow .3s;
   }
   #topBtn.visible {
-    opacity: 1; pointer-events: auto;
+    opacity: 1; visibility: visible; pointer-events: auto;
     transform: translateY(0) scale(1);
   }
   #topBtn:hover { background: var(--ink); color: var(--bg); box-shadow: 0 14px 36px var(--shadow); }
@@ -507,9 +508,6 @@
   }
   .kicker.in::before     { transform: scaleX(1); } /* legacy */
   .kicker.visible::before { transform: scaleX(1); }
-  /* kicker slide-in from left */
-  .kicker.r { opacity: 0; transform: translateX(-16px); filter: none; }
-  .kicker.r.in { opacity: 1; transform: none; }
   h2.display {
     font-size: clamp(36px, 5.6vw, 64px); font-weight: 700;
     letter-spacing: -.028em; line-height: 1.04; margin-bottom: 48px;
@@ -518,7 +516,6 @@
   h2.display .word {
     display: inline-block;
     opacity: 0; transform: translateY(20px);
-    will-change: transform, opacity;
     transition: opacity .55s cubic-bezier(.25,.1,.25,1), transform .55s cubic-bezier(.25,.1,.25,1);
   }
   h2.display.visible .word { opacity: 1; transform: none; }
@@ -677,23 +674,16 @@
     to   { opacity: 1; transform: scaleX(1); }
   }
 
-  /* Step 2 — nav materialises quickly so primary actions are immediately clear */
-  nav { animation: _fadeIn 320ms cubic-bezier(.16,1,.3,1) 100ms both; }
-
-
-  /* Step 4 — h1 leads the sequence; avoid a blank first impression */
-  header.hero h1 { animation: heroFadeUp 560ms cubic-bezier(.16,1,.3,1) 220ms both; }
-
-  /* Step 5 — supporting proof follows closely */
-  header.hero .sub { animation: heroFadeUp 460ms cubic-bezier(.16,1,.3,1) 520ms both; }
+  nav { animation: _fadeIn 240ms var(--ease-out); }
+  header.hero h1 { animation: heroFadeUp 380ms var(--ease-out); }
+  header.hero .sub { animation: heroFadeUp 340ms var(--ease-out) 60ms backwards; }
   @keyframes heroFadeUp {
     from { opacity: 0; transform: translateY(15px); }
     to   { opacity: 1; transform: none; }
   }
 
-  /* Step 6 — CTA buttons arrive within the first second */
-  header.hero .hero-actions .btn:nth-child(1) { animation: heroBtnIn 360ms cubic-bezier(.16,1,.3,1) 760ms both; }
-  header.hero .hero-actions .btn:nth-child(2) { animation: heroBtnIn 360ms cubic-bezier(.16,1,.3,1) 840ms both; }
+  header.hero .hero-actions .btn { animation: heroBtnIn 300ms var(--ease-out) 120ms backwards; }
+  header.hero .hero-actions .btn + .btn { animation-delay: 160ms; }
   @keyframes heroBtnIn {
     from { opacity: 0; transform: scale(.9); }
     to   { opacity: 1; transform: none; }
@@ -710,6 +700,7 @@
 
   /* scroll-triggered: hidden until .visible is added by IntersectionObserver */
   .r { opacity:0; transform:translateY(20px); }
+  .r:focus-within { opacity: 1 !important; transform: none !important; }
   .kicker.r    { transform:translateX(-30px); }
   .portrait.r  { transform:scale(1.03); }
   h2.display.r { opacity:1; transform:none; will-change:auto; } /* h2 itself visible; words animate */
@@ -740,7 +731,7 @@
      * become visible. The fix: force them visible and disable the animation,
      * rather than hiding them.
      */
-    .r, h2.display .word { opacity:1; transform:none; clip-path:none; will-change:auto; animation:none !important; transition:none; }
+    .r, .kicker.r, .portrait.r, h2.display .word { opacity:1; transform:none; clip-path:none; will-change:auto; animation:none !important; transition:none; }
     nav, .hero-status, header.hero h1, header.hero .sub,
     header.hero .hero-actions, header.hero .hero-actions .btn,
     header.hero .scroll-hint, .marquee {
@@ -748,7 +739,7 @@
     }
     #intro-line { display: none; }   /* purely decorative line — safe to hide */
     html { scroll-behavior: auto; }
-    #progress, .marquee-track, h1 .grad, .hero-glow::before { animation:none !important; }
+    #progress, .marquee-track, h1 .grad, .hero-glow::before, .about-copy .pullquote::before { animation:none !important; }
     nav { transform: translateX(-50%) !important; }
   }
 
@@ -829,7 +820,7 @@
   @media (prefers-reduced-motion: reduce) { #fab-dot { animation: none !important; } }
   @media (max-width: 640px) {
     #contact-fab {
-      bottom: 18px; right: 16px;
+      bottom: 18px; left: 16px; right: auto;
       width: 46px; height: 46px; padding: 0;
       justify-content: center; gap: 0;
     }
@@ -892,10 +883,9 @@
     font-family: var(--font-mono);
     font-size: 25px; font-weight: 600; letter-spacing: -.02em;
     color: var(--blue);
-    font-variant-numeric: tabular-nums;   /* count-up must not reflow the label */
+    font-variant-numeric: tabular-nums;
     text-align: right;
   }
-  .ev-n em { font-style: normal; }
   .ev-t {
     font-size: 14px; line-height: 1.45; color: var(--ink);
     display: flex; flex-direction: column; gap: 3px;
@@ -1108,12 +1098,12 @@
     animation: heroFadeUp 400ms cubic-bezier(.16,1,.3,1) both;
   }
   /* logo-items are at child positions 1, 3, 5 (dividers sit at 2 and 4) */
-  .hero-logos .logo-item:nth-child(1) { animation-delay: 680ms; }
-  .hero-logos .logo-item:nth-child(3) { animation-delay: 760ms; }
-  .hero-logos .logo-item:nth-child(5) { animation-delay: 840ms; }
+  .hero-logos .logo-item:nth-child(1) { animation-delay: 180ms; }
+  .hero-logos .logo-item:nth-child(3) { animation-delay: 260ms; }
+  .hero-logos .logo-item:nth-child(5) { animation-delay: 340ms; }
   /* dividers stagger between their adjacent logos */
-  .hero-logos .logo-divider:nth-child(2) { animation-delay: 720ms; }
-  .hero-logos .logo-divider:nth-child(4) { animation-delay: 800ms; }
+  .hero-logos .logo-divider:nth-child(2) { animation-delay: 220ms; }
+  .hero-logos .logo-divider:nth-child(4) { animation-delay: 300ms; }
 
   /* Keep proof and primary actions above the fold on shorter laptop screens. */
   @media (min-width: 768px) and (max-height: 780px) {
@@ -1153,7 +1143,7 @@
   .hero-logos .logo-divider { animation-duration: 300ms; animation-name: heroFadeUp; animation-fill-mode: both; }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero-logos .logo-item, .logo-bar .logo-item, .logo-bar .logo-divider { animation: none !important; opacity: 1 !important; transform: none !important; transition: none !important; }
+    .hero-logos .logo-item, .hero-logos .logo-divider, .logo-bar .logo-item, .logo-bar .logo-divider { animation: none !important; opacity: 1 !important; transform: none !important; transition: none !important; }
   }
 
   /* ── 13. Experience — chronological ladder ── */
@@ -1268,6 +1258,7 @@
   }
   .factory-heading h3 { font-size: 21px; line-height: 1.3; letter-spacing: -.02em; color: #f5f5f7; }
   .factory-heading span { display: flex; align-items: center; gap: 8px; color: #a3ccff; }
+  .factory-title { display: flex; align-items: center; gap: 8px; }
   .factory-heading svg, .factory-feedback svg { flex: none; }
   .gh .gh-workflow p { margin: 0; max-width: none; font: inherit; color: inherit; text-wrap: pretty; }
   .gh-workflow dl {
@@ -1294,6 +1285,48 @@
   }
   .factory-feedback svg { margin-top: 2px; color: #82abec; }
   .factory-feedback strong { color: #a3ccff; font-weight: 600; }
+  /* Each station finishes its task before the next one starts. */
+  @media (prefers-reduced-motion: no-preference) {
+    .gh-workflow.visible .factory-arm {
+      transform-origin: 34px 55px;
+      animation: assemble .95s ease-in-out both;
+    }
+    .gh-workflow.visible .factory-code { animation: lowerCode .78s ease-in-out both; }
+    .gh-workflow.visible dl > div + div::before {
+      background: linear-gradient(90deg, transparent, #88e3d1, transparent) -32px 50% / 32px 100% no-repeat,
+                  repeating-linear-gradient(115deg, transparent 0 5px, #253e5d 5px 7px);
+      animation: handoff .62s ease-in-out .82s both;
+    }
+    .gh-workflow.visible dl > div:last-child::before { animation-delay: 2.38s; }
+    .gh-workflow.visible .factory-lens { animation: inspectCode .78s ease-in-out 1.3s both; }
+    .gh-workflow.visible .factory-check {
+      stroke-dasharray: 32;
+      animation: verifyCode .45s ease-out 1.97s both;
+    }
+    .gh-workflow.visible .factory-box { animation: packBuild .6s var(--ease-out) 2.86s both; }
+    .gh-workflow.visible .factory-seal {
+      transform-origin: 98px 44px;
+      animation: approveBuild .45s cubic-bezier(.2,.8,.3,1.4) 3.32s both;
+    }
+    .gh-workflow.visible .factory-feedback svg { animation: feedback .8s var(--ease) 3.72s both; }
+    @keyframes assemble { from { transform: rotate(-9deg); } 82%, 100% { transform: none; } }
+    @keyframes lowerCode { from { transform: translate(-4px, -7px); } }
+    @keyframes handoff { to { background-position: calc(100% + 32px) 50%, 0 0; } }
+    @keyframes inspectCode { from { transform: translate(-25px, 2px); } 48% { transform: translate(-16px, 13px); } }
+    @keyframes verifyCode { from { stroke-dashoffset: 32; } to { stroke-dashoffset: 0; } }
+    @keyframes packBuild { from { opacity: .35; transform: translateX(-22px); } }
+    @keyframes approveBuild { from { transform: scale(0); } }
+    @keyframes feedback { from { transform: rotate(-180deg); } }
+  }
+  .replay {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    position: relative; z-index: 2; flex: none; min-width: 44px; height: 44px;
+    padding: 0 10px; border: 0; border-radius: 50px; background: none; cursor: pointer;
+    color: #a3ccff; font-size: 13px; font-weight: 500;
+  }
+  .replay:hover, .replay:focus-visible { background: rgba(130,171,236,.12); color: #fff; }
+  .ghp-links .replay { margin-left: auto; }
+  @media (prefers-reduced-motion: reduce) { .replay { display: none; } }
   @container factory (max-width: 570px) {
     .gh-workflow dl {
       --station-width: min(29cqi, 116px);
@@ -1309,6 +1342,7 @@
   }
   @container factory (max-width: 285px) {
     .factory-heading h3 { font-size: 18px; }
+    .factory-title .replay { font-size: 0; gap: 0; }
   }
   @media (max-width: 900px) {
     .gh-intro { grid-template-columns: 1fr; gap: 20px; }
@@ -1323,7 +1357,8 @@
   }
 
   /* ── 14b. GitHub — featured open-source project cards (live inside dark panel) ── */
-  .gh-projects { margin-top: 44px; position: relative; }
+  .gh-projects { margin-top: 44px; position: relative; scroll-margin-top: 96px; }
+  .ghp-visual > [aria-hidden="true"] { scroll-margin-top: 96px; }
   .ghp-head {
     display: flex; align-items: center; justify-content: space-between;
     gap: 14px; flex-wrap: wrap; margin-bottom: 22px;
@@ -1365,7 +1400,7 @@
                 border-color .45s var(--ease), background .45s var(--ease);
   }
   .ghp-card:target { border-color: #82abec; }
-  .ghp-card:hover {
+  .ghp-card:is(:hover, :focus-within) {
     transform: translateY(-6px);
     border-color: rgba(41,151,255,.45);
     background: rgba(255,255,255,.05);
@@ -1388,7 +1423,7 @@
   .ghp-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
   .ghp-title-row {
     display: flex; align-items: center; justify-content: space-between;
-    gap: 12px; margin-bottom: 9px;
+    flex-wrap: wrap; gap: 8px 12px; margin-bottom: 10px;
   }
   .ghp-title-row h4 { font-size: 20px; font-weight: 700; letter-spacing: -.02em; color: #f5f5f7; }
   /* App icon + name grouping (Apple-style app tile beside the title) */
@@ -1418,8 +1453,8 @@
     background: conic-gradient(#4b8bbe 0 45%, #f7df1e 45% 68%, #3178c6 68% 100%);
     color: #82abec;
   }
-  .ghp-desc {
-    font-size: 14.5px; line-height: 1.62; color: #a1a1a6; margin-bottom: 16px;
+  .gh .ghp-desc {
+    font-size: 15.5px; line-height: 1.6; color: #c2cad5; margin-bottom: 18px;
     text-wrap: pretty;
   }
   .ghp-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 20px; }
@@ -1444,15 +1479,16 @@
   }
   .ghp-status-dot {
     width: 6px; height: 6px; border-radius: 50%; background: #ffb74d; flex-shrink: 0;
-    box-shadow: 0 0 6px #ffb74d; animation: ghpStatusPulse 1.8s ease-in-out infinite;
+    box-shadow: 0 0 6px #ffb74d;
   }
+  .ghp-card.visible .ghp-status-dot { animation: ghpStatusPulse 1.8s ease-in-out 2; }
   @keyframes ghpStatusPulse { 0%, 100% { opacity: .55; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.15); } }
   .ghp-status::before {
     content: ""; position: absolute; inset: 0; z-index: -1;
     background: linear-gradient(100deg, transparent 32%, rgba(255,183,77,.24) 50%, transparent 68%);
     transform: translateX(-140%);
-    animation: ghpStatusShimmer 3.4s ease-in-out infinite;
   }
+  .ghp-card.visible .ghp-status::before { animation: ghpStatusShimmer 3.4s ease-in-out; }
   @keyframes ghpStatusShimmer { 0%, 55% { transform: translateX(-140%); } 100% { transform: translateX(140%); } }
 
   .ghp-status-sr {
@@ -1520,7 +1556,11 @@
     background: linear-gradient(100deg, transparent 32%, color-mix(in srgb, var(--vidha-marigold), transparent 72%) 50%, transparent 68%);
   }
 
-  .ghp-links { margin-top: auto; display: flex; align-items: center; gap: 18px; }
+  .ghp-links { margin-top: auto; display: flex; align-items: center; gap: 16px; }
+  @media (max-width: 385px), (min-width: 761px) and (max-width: 860px) {
+    .ghp-links { gap: 12px; }
+    .ghp-links .ghp-link svg { display: none; }
+  }
   .ghp-link {
     display: inline-flex; align-items: center; gap: 7px;
     min-height: 44px;
@@ -1528,11 +1568,11 @@
     transition: color .25s var(--ease), gap .25s var(--ease);
   }
   .ghp-link svg { width: 15px; height: 15px; }
-  .ghp-link.primary { color: #2997ff; }
+  .ghp-link.primary { color: #82bcff; }
   .ghp-link.primary .arrow { transition: transform .3s var(--ease); }
   .ghp-card:hover .ghp-link.primary .arrow { transform: translateX(3px); }
-  /* Stretched link: the primary "view source" anchor becomes the whole-card click target */
-  .ghp-link.primary::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+  /* Stretch the website link underneath the separate Source and Replay controls. */
+  .ghp-card .ghp-link.primary::after { content: ""; position: absolute; inset: 0; z-index: 1; }
   .ghp-link.secondary { color: #a1a1a6; position: relative; z-index: 2; }
   .ghp-link.secondary:hover { color: #f5f5f7; }
 
@@ -1753,8 +1793,8 @@
     content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 4;
     background: linear-gradient(115deg, transparent 34%, rgba(255,255,255,.05) 48%, rgba(255,255,255,.11) 50%, rgba(255,255,255,.05) 52%, transparent 66%);
     transform: translateX(-130%);
-    animation: ghpShimmer 6.5s ease-in-out infinite;
   }
+  .ghp-card.visible .ghp-visual::after { animation: ghpShimmer 4s ease-in-out; }
   @keyframes ghpShimmer { 0%, 62% { transform: translateX(-130%); } 84%, 100% { transform: translateX(130%); } }
 
   /* Diagonal sheen swept across the whole card on hover */
@@ -2795,7 +2835,7 @@
     line-height: 1.4; white-space: normal;
   }
   .footer-avail-sub {
-    font-size: 12px; color: var(--ink-2); opacity: .55;
+    font-size: 13px; color: var(--ink-2);
     line-height: 1.4;
   }
   @media (prefers-reduced-motion: reduce) { .footer-avail-dot { animation: none !important; } }
@@ -2834,76 +2874,15 @@
     transition: transform .5s var(--ease);
   }
   footer h2.big a:hover::after { transform: scaleX(1); }
-  @keyframes btnBounce {
-    0%   { opacity: 0; transform: translateY(32px) scale(.85); }
-    55%  { opacity: 1; transform: translateY(-8px) scale(1.04); }
-    75%  { transform: translateY(3px) scale(.98); }
-    100% { opacity: 1; transform: none; }
-  }
   .resume-dl { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin: 36px 0 20px; }
   .resume-dl .btn { font-size: 14px; }
-  .resume-dl .btn.pop { animation: btnBounce 620ms cubic-bezier(.2,.65,.3,1.1) both; }
-  .resume-dl .btn.pop:last-child { animation-delay: 140ms; }
   footer .links { display: flex; gap: 26px; justify-content: center; flex-wrap: wrap; margin: 0 0 70px; }
   footer .links a {
     font-size: 15px; font-weight: 500; color: var(--ink-2);
     border-bottom: 1px solid transparent; transition: all .3s;
   }
   footer .links a:hover { color: var(--blue); border-bottom-color: var(--blue); }
-  footer .fine { font-size: 12.5px; color: #86868b; }
-
-  /* ── 16. UI Components — resume notification, toasts, overlays ── */
-  @keyframes freshSlide {
-    0%   { opacity: 0; transform: translateY(-28px) scale(.93); }
-    58%  { opacity: 1; transform: translateY(5px) scale(1.015); }
-    78%  { transform: translateY(-2px) scale(.997); }
-    100% { opacity: 1; transform: none; }
-  }
-  @keyframes freshOut {
-    0%   { opacity: 1; transform: none; }
-    100% { opacity: 0; transform: translateY(-18px) scale(.94); }
-  }
-  @keyframes navResumePop {
-    0%   { transform: scale(1);    box-shadow: 0 0 0 0   rgba(41,151,255,.55); }
-    40%  { transform: scale(1.07); box-shadow: 0 0 0 8px rgba(41,151,255,.0); }
-    70%  { transform: scale(.97); }
-    100% { transform: scale(1);    box-shadow: 0 0 0 0   rgba(41,151,255,.0); }
-  }
-  #resume-fresh {
-    position: fixed; top: 68px; right: 20px; z-index: 9996;
-    opacity: 0; visibility: hidden; transform: translateY(-28px) scale(.93);
-    pointer-events: none;
-    background: var(--glass);
-    -webkit-backdrop-filter: saturate(190%) blur(26px); backdrop-filter: saturate(190%) blur(26px);
-    border: 1px solid var(--glass-border);
-    border-radius: 18px; padding: 14px 18px 14px 14px;
-    display: flex; align-items: flex-start; gap: 12px;
-    box-shadow: 0 14px 44px rgba(0,0,0,.13), 0 1px 0 rgba(255,255,255,.55) inset;
-    width: 272px;
-  }
-  #resume-fresh.show {
-    animation: freshSlide 540ms cubic-bezier(.2,.65,.3,1.1) both;
-    visibility: visible; pointer-events: auto;
-  }
-  #resume-fresh.hide {
-    animation: freshOut 360ms cubic-bezier(.4,0,1,1) both;
-    visibility: hidden; transition: visibility 0s linear 360ms;
-  }
-  #resume-fresh .fresh-icon {
-    width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
-    background: linear-gradient(145deg, #0055b3, #2997ff);
-    display: flex; align-items: center; justify-content: center; color: #fff;
-  }
-  #resume-fresh .fresh-icon svg { width: 16px; height: 16px; }
-  #resume-fresh .fresh-body { display: flex; flex-direction: column; gap: 3px; padding-top: 1px; }
-  #resume-fresh .fresh-title { font-size: 13px; font-weight: 700; color: var(--ink); letter-spacing: -.01em; line-height: 1.25; }
-  #resume-fresh .fresh-sub   { font-size: 11.5px; color: var(--ink-2); line-height: 1.4; }
-  .nav-dropdown button.resume-highlight {
-    animation: navResumePop 680ms cubic-bezier(.2,.65,.3,1.1) both;
-  }
-  @media (max-width: 640px) {
-    #resume-fresh { top: auto; bottom: 80px; right: 16px; left: 16px; width: auto; }
-  }
+  footer .fine { font-size: 12.5px; line-height: 1.65; color: var(--ink-2); }
 
   /* Download toast (fires after resume PDF click) */
   #dl-toast {
@@ -2937,37 +2916,7 @@
     #dl-toast { bottom: 72px; max-width: calc(100vw - 32px); white-space: normal; }
   }
 
-  /* ── Theme tip — appears on first scroll, points at the toggle ── */
-  #theme-tip {
-    position: fixed; z-index: 9997;
-    opacity: 0; visibility: hidden; pointer-events: none;
-    background: var(--bg-2);
-    border: 1.5px solid var(--line);
-    border-radius: 14px; padding: 11px 17px;
-    display: flex; align-items: center; gap: 9px;
-    box-shadow: 0 8px 28px rgba(0,0,0,.22), 0 2px 6px rgba(0,0,0,.1);
-    font-size: 13px; font-weight: 500; color: var(--ink);
-    white-space: nowrap;
-  }
-  /* Small upward arrow — outer border triangle */
-  #theme-tip::before {
-    content: ''; position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
-    border-left: 6px solid transparent;
-    border-right: 6px solid transparent;
-    border-bottom: 6px solid var(--line);
-  }
-  /* Inner fill triangle to match background */
-  #theme-tip::after {
-    content: ''; position: absolute; top: -4px; left: 50%; transform: translateX(-50%);
-    border-left: 5px solid transparent;
-    border-right: 5px solid transparent;
-    border-bottom: 5px solid var(--bg-2);
-  }
-  #theme-tip .tip-icon { flex-shrink: 0; color: var(--blue); opacity: .85; }
-  #theme-tip.tip-show { animation: freshSlide 440ms cubic-bezier(.2,.65,.3,1.1) forwards; visibility: visible; pointer-events: auto; }
-  #theme-tip.tip-hide { animation: freshOut 300ms cubic-bezier(.4,0,1,1) forwards; visibility: hidden; transition: visibility 0s linear 300ms; }
-
-  /* ── 17. Polish details — grain, dot-grid, shimmer, cursor, animations ── */
+  /* ── 17. Polish details — grain, dot-grid, shimmer, animations ── */
 
   /* Subtle SVG noise grain layer over everything — adds texture, reduces flatness */
   body::before {
@@ -2993,7 +2942,7 @@
   }
   [data-theme="dark"] header.hero::before { opacity: .14; }
 
-  /* Card shimmer gradient — slides on hover (JS tilt enhances further) */
+  /* Card shimmer gradient — slides on hover */
   .xp-card { position: relative; overflow: hidden; }
   .xp-card::after {
     content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
@@ -3016,37 +2965,9 @@
     content: ""; position: absolute; left: -3px; top: 0; bottom: 0; width: 3px; border-radius: 2px;
     background: linear-gradient(180deg, var(--blue), var(--blue-bright), var(--blue));
     background-size: 100% 200%;
-    animation: borderFlow 3s linear infinite;
+    animation: borderFlow 3s linear;
   }
   @keyframes borderFlow { to { background-position: 0 200%; } }
-
-  /* GitHub panel cursor spotlight (position set by JS mousemove) */
-  .gh::after {
-    content: ""; position: absolute; inset: 0; border-radius: 30px; pointer-events: none;
-    background: radial-gradient(480px circle at var(--mx, -999px) var(--my, -999px),
-      rgba(41,151,255,.16), transparent 55%);
-  }
-
-  /* Custom cursor — dot + lagging ring, only on hover-capable devices */
-  @media (hover: hover) and (pointer: fine) {
-    /* Hide the native cursor only once JS has created the replacement dot
-       (body.cursor-ready). Otherwise a JS failure leaves an invisible cursor. */
-    body.cursor-ready * { cursor: none !important; }
-    #cur, #cur-ring {
-      position: fixed; top: 0; left: 0; border-radius: 50%; pointer-events: none;
-      transform: translate3d(-50%, -50%, 0); will-change: transform;
-    }
-    #cur {
-      width: 8px; height: 8px; background: var(--blue); z-index: 9999;
-      transition: width .25s var(--ease), height .25s var(--ease), background .3s;
-    }
-    #cur-ring {
-      width: 30px; height: 30px; border: 1.5px solid var(--blue-bright); z-index: 9998; opacity: .5;
-      transition: width .4s var(--ease), height .4s var(--ease), opacity .4s var(--ease);
-    }
-    body.on-link #cur { width: 14px; height: 14px; background: var(--blue-bright); }
-    body.on-link #cur-ring { width: 52px; height: 52px; opacity: .75; }
-  }
 
   /* Theme toggle button (moon/sun icon swap handled by JS) */
   #theme-toggle {
@@ -3106,7 +3027,7 @@
    * header 125px below the other two, which read as a misalignment — so the
    * header stays pinned at the top and only the node group centres.
    */
-  .impact-col:first-child .role-node:first-of-type { margin-top: auto; }
+  .impact-col:first-child .col-header + .role-node { margin-top: auto; }
   .impact-col:first-child .role-node:last-of-type  { margin-bottom: auto; }
 
   /* Column header — small pill badge */
@@ -3176,8 +3097,8 @@
   }
   /* subtle col-header hint text */
   .col-hint {
-    display: block; font-size: 9px; font-weight: 500; letter-spacing: .04em;
-    text-transform: none; color: var(--ink-2); opacity: .5; margin-top: 5px;
+    display: block; font-size: 11px; font-weight: 500; letter-spacing: .02em;
+    text-transform: none; color: var(--ink-2); margin-top: 5px;
   }
 
   /* ── outcome nodes ──────────────────── */
@@ -3224,9 +3145,11 @@
   .flow-dot.dot-dimmed                       { opacity: 0   !important; }
 
   /* ── click-to-expand detail card ────── */
-  .impact-detail { overflow: hidden; max-height: 0; opacity: 0;
-    transition: max-height .42s cubic-bezier(.25,.1,.25,1), opacity .3s; }
-  .impact-detail.open { max-height: 500px; opacity: 1; }
+  .impact-detail { display: none; scroll-margin: 94px 0 80px; }
+  .impact-detail.open { display: flow-root; }
+  @media (prefers-reduced-motion: no-preference) {
+    .impact-detail.open { animation: fadeUp .3s var(--ease); }
+  }
   .impact-detail:focus-visible { outline: 2px solid var(--blue-bright); outline-offset: 3px; }
   .impact-detail-inner {
     background:
@@ -3238,8 +3161,8 @@
   }
   .impact-detail-outcome {
     font-family: var(--font-mono);
-    font-size: 10.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
-    color: var(--blue-bright); margin-bottom: 9px;
+    font-size: 12px; font-weight: 600; line-height: 1.5;
+    color: var(--blue); margin-bottom: 9px;
   }
   .impact-detail-title { font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
   .impact-detail-desc  { font-size: 14px; line-height: 1.7; color: var(--ink-2); margin-bottom: 16px; }
@@ -3273,39 +3196,12 @@
   }
   .work-row.r.visible { animation: fadeRight 520ms cubic-bezier(.25,.1,.25,1) both; }
 
-  /* ── Map floating hint ── */
-  .map-hint {
-    display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
-    margin: 24px auto 4px; padding: 11px 22px;
-    width: fit-content; max-width: 100%;
-    background: var(--glass);
-    -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
-    border: 1px solid var(--glass-border); border-radius: 99px;
-    font-size: 13px; font-weight: 500; color: var(--ink-2);
-    box-shadow: 0 8px 26px var(--shadow);
-    opacity: 0; pointer-events: none;
-    transition: opacity .5s ease;
-    text-align: center;
-  }
-  .map-hint.hint-visible {
-    opacity: 1; pointer-events: auto;
-    animation: bob 2.6s ease-in-out 1.2s infinite;
-  }
-  .map-hint.hint-gone { opacity: 0 !important; pointer-events: none; transition: opacity .3s ease; }
-  .hint-sep { opacity: .3; }
-  .hint-btn {
-    background: none; border: none; cursor: pointer; padding: 0;
-    color: var(--blue); font-weight: 600; font-size: 13px; font-family: inherit;
-    transition: color .2s;
-  }
-  .hint-btn:hover { color: var(--blue-bright); text-decoration: underline; }
-
   /* ── Case studies collapsible toggle ── */
   .case-studies-toggle {
     display: flex; align-items: center; gap: 18px; width: 100%;
-    margin: 60px 0 0; padding: 12px 0;
+    margin: 32px 0 0; padding: 14px 0;
     font-family: var(--font-mono);
-    font-size: 10.5px; font-weight: 500; letter-spacing: .09em; text-transform: uppercase;
+    font-size: 12px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase;
     color: var(--ink-2); cursor: pointer;
     background: none; border: none;
     transition: color .25s;
@@ -3328,10 +3224,9 @@
   .case-studies-body.open { max-height: 6000px; opacity: 1; visibility: visible; transition-delay: 0s; }
 
   @media (max-width: 640px) {
-    .case-studies-toggle { margin: 32px 0 0; }
+    .case-studies-toggle { margin-top: 22px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .map-hint.hint-visible { animation: none; }
     .case-studies-body { transition: none; }
   }
 
@@ -3392,10 +3287,7 @@
 
     /* Section rhythm */
     section    { padding: 48px 0 40px; }
-    #about     { padding-top: 72px; }
-    #work      { padding-top: 64px; }
-    #experience { padding-top: 72px; }
-    #github    { padding-top: 64px !important; }
+    #about, #work, #experience, #github { padding-top: 72px; scroll-margin-top: 24px; }
     #approach  { padding-top: 48px; padding-bottom: 48px; }
 
     /* Headings */
@@ -3496,7 +3388,9 @@
   header.hero { min-height: auto; padding-top: 116px; padding-bottom: 36px; }
   .hero-identity { display: flex; align-items: center; gap: 14px; position: relative; z-index: 1; }
   .hero-identity img { border-radius: 50%; object-fit: cover; object-position: center 28%; border: 1px solid var(--line); }
-  .hero-name { display: block; font-size: 18px; font-weight: 650; letter-spacing: -.02em; }
+  .hero-name { font-size: 18px; font-weight: 650; letter-spacing: -.02em; }
+  .hero-email { display: inline-block; margin: -14px 0 -14px 10px; padding: 14px 0; font-size: 14px; font-weight: 500; color: var(--blue); }
+  .hero-email:hover { text-decoration: underline; text-underline-offset: 3px; }
   .hero-role { display: block; margin-top: 4px; font-size: 13px; color: var(--ink-2); }
   .hero-body { margin-top: 42px; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: center; position: relative; z-index: 1; }
   header.hero h1 { font-family: "Avenir Next", var(--font-sans); font-size: clamp(42px, 5.1vw, 70px); font-weight: 650; letter-spacing: -.055em; line-height: 1.08; }
@@ -3510,7 +3404,7 @@
   .evidence-list li { grid-template-columns: 74px minmax(0, 1fr); padding: 15px 0; gap: 16px; }
   .ev-n { font-size: 30px; }
   .ev-t { font-size: 14px; }
-  .ev-src { font-size: 11px; line-height: 1.5; }
+  .ev-src { font-size: 12px; line-height: 1.5; }
   .practice-bridge { display: grid; grid-template-columns: .8fr 1.2fr 1.2fr; gap: 28px; margin-top: 56px; padding-top: 26px; border-top: 1px solid var(--line); position: relative; z-index: 1; }
   .practice-intro { font-size: 17px; line-height: 1.5; color: var(--ink-2); }
   .practice-intro strong { color: var(--ink); font-weight: 600; }
@@ -3522,7 +3416,7 @@
   .practice-copy { font-size: 13px; line-height: 1.5; color: var(--ink-2); max-width: 32ch; }
   .section-intro { color: var(--ink-2); max-width: 620px; margin: -24px 0 32px; font-size: 17px; line-height: 1.65; }
   .gh .product-intro { max-width: none; margin-bottom: 0; font-size: 16px; line-height: 1.7; color: #c2cad5; text-wrap: pretty; }
-  .contact-intro { max-width: 520px; margin: 24px 0 32px; font-size: 19px; line-height: 1.6; color: var(--ink-2); }
+  .contact-intro { max-width: 520px; margin: 24px auto 32px; font-size: 19px; line-height: 1.6; color: var(--ink-2); text-wrap: balance; }
   @media (max-width: 880px) {
     .hero-body { grid-template-columns: minmax(0, 1fr); gap: 36px; }
     header.hero h1 { font-size: clamp(42px, 7.5vw, 64px); }
@@ -3538,7 +3432,7 @@
     header.hero { padding-top: 96px; padding-bottom: 20px; }
     .hero-body { margin-top: 32px; }
     header.hero h1 { font-size: clamp(34px, 11.2vw, 42px); }
-    .hero-role { font-size: 12px; line-height: 1.5; }
+    .hero-role { font-size: 12px; line-height: 1.5; text-wrap: balance; }
     .hero-identity img { width: 46px; height: 46px; }
     header.hero .sub { font-size: 16px; }
     header.hero .hero-actions { align-items: stretch; flex-direction: column; }
@@ -3552,6 +3446,11 @@
     .gh .product-intro { font-size: 16px; }
   }
 </style>
+<noscript><style>
+  .r, .kicker.r, .portrait.r { opacity: 1; transform: none; }
+  #theme-toggle, .nav-dropdown, #intro-line, #footer-avail, #work .section-intro,
+  .impact-wrap, #caseStudiesToggle { display: none; }
+</style></noscript>
 </head>
 <body>
 
@@ -3568,18 +3467,18 @@
     <a href="#work">Work</a>
   </div>
   <div class="nav-dropdown" id="resumeDropdown">
-    <button aria-haspopup="true" aria-expanded="false" id="resumeBtn">
-      Resume <span class="nav-chevron">▾</span>
+    <button aria-controls="resumeOptions" aria-expanded="false" id="resumeBtn">
+      Resume <span class="nav-chevron" aria-hidden="true">▾</span>
     </button>
-    <div class="resume-dropdown" role="menu" aria-hidden="true" inert>
+    <div class="resume-dropdown" id="resumeOptions" aria-hidden="true" inert>
       <div class="resume-dropdown-inner">
-        <a href="Umang_Dhawan_Resume_Formal.pdf" download role="menuitem">
+        <a href="Umang_Dhawan_Resume_Formal.pdf" download>
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          Formal
+          Formal PDF
         </a>
-        <a href="Umang_Dhawan_Resume_Modern.pdf" download role="menuitem">
+        <a href="Umang_Dhawan_Resume_Modern.pdf" download>
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-          Modern
+          Modern PDF
         </a>
       </div>
     </div>
@@ -3590,31 +3489,14 @@
   </button>
 </nav>
 
-<!-- Theme mode tip (first-scroll hint) -->
-<div id="theme-tip" role="status" aria-live="polite" aria-hidden="true">
-  <svg class="tip-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-  Press this icon to switch between light &amp; dark
-</div>
-
-<!-- Resume Fresh notification -->
-<div id="resume-fresh" role="status" aria-live="polite" aria-hidden="true">
-  <div class="fresh-icon">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
-  </div>
-  <div class="fresh-body">
-    <span class="fresh-title">Resume? Served Fresh.</span>
-    <span class="fresh-sub">Available in the nav ↑ and below ↓</span>
-  </div>
-</div>
-
 <!-- Download toast -->
 <div id="dl-toast" role="status" aria-live="polite" aria-hidden="true">
   <div class="toast-icon">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
   </div>
   <div class="toast-text">
-    <span class="toast-title">Looking forward to hearing from you!</span>
-    <span class="toast-sub">A copy of my resume should be in your downloads folder.</span>
+    <span class="toast-title">Resume download requested</span>
+    <span class="toast-sub">Check your browser’s downloads for the PDF.</span>
   </div>
 </div>
 
@@ -3630,17 +3512,21 @@
   <div class="hero-glow"></div>
   <div class="hero-identity">
     <img src="assets/headshot.jpg" alt="" width="56" height="56" decoding="async">
-    <div><span class="hero-name">Umang Dhawan</span><span class="hero-role">Senior Consultant · EY Studio+ · Chicago</span></div>
+    <div>
+      <span class="hero-name">Umang Dhawan</span>
+      <a class="hero-email" href="mailto:umangdhawan97@gmail.com">Email me <span aria-hidden="true">↗</span></a>
+      <span class="hero-role">Senior Consultant · EY Studio+ · Chicago</span>
+    </div>
   </div>
   <div class="hero-body">
    <div class="hero-lede">
-    <h1>Complex systems.<br><span class="grad">Clear outcomes.</span></h1>
-    <p class="sub">I connect technology strategy with the work it takes to ship. At <b>EY Studio+</b>, that means reliable cloud platforms and practical AI. In my own products, it means making complicated tasks easier to understand.</p>
+    <h1>Safer releases.<br><span class="grad">Faster recovery.</span></h1>
+    <p class="sub">At <b>EY Studio+</b>, I lead quality engineering for four cloud products and evaluate AI for healthcare contact centers. Outside work, I build open-source tools.</p>
     <div class="hero-actions">
       <a class="btn dark" href="#work">Explore client work
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <a class="btn ghost" href="#github">Explore my products</a>
+      <a class="btn ghost" href="#projects">Explore my products</a>
     </div>
     <div class="hero-logos" aria-label="Companies I've worked with">
       <div class="logo-item" aria-label="EY Studio+">
@@ -3657,38 +3543,32 @@
     </div>
    </div>
 
-   <!--
-     Each figure carries the engagement it came from. A number without its
-     source is a marketing claim; a number with one is a finding.
-     Values are seeded in the markup so they read correctly with JS disabled —
-     the count-up in §7 zeroes them itself before animating.
-   -->
-   <aside class="evidence r d2" aria-label="Selected outcomes">
+   <aside class="evidence" aria-label="Selected outcomes">
     <p class="evidence-head">Selected client outcomes</p>
     <h2 class="evidence-title">The work, measured.</h2>
     <ul class="evidence-list">
       <li>
-        <span class="ev-n"><em data-count="20">20</em>%</span>
-        <span class="ev-t">reduction in production deployment failures
-          <span class="ev-src">Fortune 100 cloud platform</span>
+        <span class="ev-n">20%</span>
+        <span class="ev-t">fewer deployment incidents
+          <span class="ev-src">Cloud releases · EY Studio+</span>
         </span>
       </li>
       <li>
-        <span class="ev-n"><em data-count="15">15</em>%</span>
-        <span class="ev-t">improvement in mean time to resolution
-          <span class="ev-src">Ground-up observability platform</span>
+        <span class="ev-n">15%</span>
+        <span class="ev-t">shorter mean time to resolution
+          <span class="ev-src">On-call diagnostics · EY Studio+</span>
         </span>
       </li>
       <li>
-        <span class="ev-n"><em data-count="100">100</em>+</span>
-        <span class="ev-t">retail locations shipped
-          <span class="ev-src">Platform quality-engineered end to end</span>
+        <span class="ev-n">100+</span>
+        <span class="ev-t">restaurants in one platform rollout
+          <span class="ev-src">In-store order fulfillment · EY</span>
         </span>
       </li>
       <li>
-        <span class="ev-n"><em data-count="0">0</em></span>
-        <span class="ev-t">compliance findings
-          <span class="ev-src">FedRAMP-authorized federal cloud</span>
+        <span class="ev-n">30%</span>
+        <span class="ev-t">increase in order routing efficiency
+          <span class="ev-src">Order fulfillment platform · EY</span>
         </span>
       </li>
     </ul>
@@ -3696,8 +3576,8 @@
   </div>
   <div class="practice-bridge" aria-label="Two sides of my practice">
     <p class="practice-intro">One practice.<br><strong>Two perspectives.</strong></p>
-    <a href="#work" class="practice-link"><span class="practice-label">Inside organizations</span><span class="practice-title">Make systems dependable <span aria-hidden="true">↗</span></span><span class="practice-copy">Quality engineering, cloud delivery, and AI strategy.</span></a>
-    <a href="#github" class="practice-link"><span class="practice-label">Building independently</span><span class="practice-title">Make complexity usable <span aria-hidden="true">↗</span></span><span class="practice-copy">Personal products, from first question to working software.</span></a>
+    <a href="#experience" class="practice-link"><span class="practice-label">Inside organizations</span><span class="practice-title">From SAP to EY Studio+ <span aria-hidden="true">↗</span></span><span class="practice-copy">My roles in product delivery, cloud reliability, and AI strategy.</span></a>
+    <a href="#github" class="practice-link"><span class="practice-label">Building independently</span><span class="practice-title">How I build with AI <span aria-hidden="true">↗</span></span><span class="practice-copy">The problems I start with and the checks I run before shipping.</span></a>
   </div>
 </header>
 
@@ -3729,14 +3609,15 @@
         </span>
       </div>
       <h2 class="display r">Strategy shaped by<br>hands-on delivery.</h2>
-      <p class="r d1">I started at <b>SAP America</b> coordinating product delivery across Germany, the US, and India — learning how enterprise decisions move when product, engineering, and business teams all have a seat at the table. That foundation carried into four years at EY, where I helped ship a 100+ location retail platform, supported a federal cloud implementation with zero audit findings, and built observability practices that reduced incidents and response times.</p>
-      <p class="r d1">Now at <b>EY Studio+</b>, I work at the intersection of delivery, reliability, and AI strategy — helping Consumer, Retail, and Health teams turn ambitious technology ideas into practical systems, workflows, and operating models that can survive real production environments.</p>
-      <div class="pullquote r d2">Less interested in AI hype than in how large organizations actually move past pilots and put it to work.</div>
-      <p class="r d2">I came up through Informatics and a Master's in Information Systems at <b>Indiana University's Kelley School of Business</b>. Alongside certifications across AWS, Azure, SAFe, and DeepLearning.AI generative AI coursework, I'm currently working through Azure AI-901 and AI-103 prep while coding AI-focused side projects.</p>
+      <p class="r d1">At <b>SAP America</b>, I helped teams in Germany, the US, and India plan releases together. At EY, I moved closer to the customer, testing how orders traveled from counter and drive-through tablets to restaurant staff.</p>
+      <p class="r d1">Today at <b>EY Studio+</b>, I work on both sides of a release. Before it goes live, I look for patterns in past incidents and define when to roll back. On call, I use logs and dashboards to narrow down what went wrong.</p>
+      <div class="pullquote r d2">Where can AI help a customer get an answer, and when should a person step in?</div>
+      <p class="r d2">For two Fortune 500 healthcare clients, I compared contact center technologies and mapped the steps customers take to get help. That research shaped client workshops and our approach to each proposal.</p>
+      <p class="r d2">My certifications include AWS Certified Cloud Practitioner, Microsoft Azure Fundamentals, and SAFe Product Owner / Product Manager.</p>
       <div class="edu-strip r d3" aria-label="Awards">
         <span class="edu-pill">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>
-          Rookie of the Year Nominee — Top 100+ peers
+          Rookie of the Year nominee among 100+ peers
         </span>
         <span class="edu-pill">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -3759,7 +3640,7 @@
 <!-- ================= APPROACH ================= -->
 <section class="wrap" id="approach">
   <div class="kicker r">Approach</div>
-  <h2 class="display r d1">From ambiguity to a working system.</h2>
+  <h2 class="display r d1">How I plan a release.</h2>
 
   <div class="process-strip" id="processStrip">
     <div class="process-connector" aria-hidden="true">
@@ -3776,7 +3657,7 @@
       <div class="step-content">
         <span class="step-num">01</span>
         <span class="step-label">Diagnose</span>
-        <p class="step-desc">Map the real problem before touching a solution.</p>
+        <p class="step-desc">Trace a customer’s path and find where it breaks.</p>
       </div>
     </div>
 
@@ -3792,7 +3673,7 @@
       <div class="step-content">
         <span class="step-num">02</span>
         <span class="step-label">Architect</span>
-        <p class="step-desc">Design the system, the process, and the rollback plan.</p>
+        <p class="step-desc">Define success, failure signals, and a rollback plan.</p>
       </div>
     </div>
 
@@ -3806,7 +3687,7 @@
       <div class="step-content">
         <span class="step-num">03</span>
         <span class="step-label">Ship</span>
-        <p class="step-desc">Build it, test it, get it live with cross-team sign-off.</p>
+        <p class="step-desc">Test the riskiest scenarios and agree on release criteria.</p>
       </div>
     </div>
 
@@ -3819,7 +3700,7 @@
       <div class="step-content">
         <span class="step-num">04</span>
         <span class="step-label">Measure</span>
-        <p class="step-desc">Instrument everything. Let the data decide what's next.</p>
+        <p class="step-desc">Compare incidents and recovery times after launch.</p>
       </div>
     </div>
 
@@ -3829,7 +3710,7 @@
 <!-- ================= EXPERIENCE ================= -->
 <section class="wrap" id="experience">
   <div class="kicker r">Experience</div>
-  <h2 class="display r d1">The experience behind the work.</h2>
+  <h2 class="display r d1">From product delivery to consulting.</h2>
 
   <!--
     An ordered list, laid out as a descending time axis: the dates sit on their
@@ -3845,7 +3726,7 @@
         </div>
         <h3>Senior Consultant</h3>
         <div class="org">EY Studio+ · Customer Service Transformation</div>
-        <p>Leading quality engineering across four cloud products for a Fortune 100 restaurant chain — owning release sign-off, building observability frameworks, and shaping AI strategy for Fortune 500 healthcare clients. The connective tissue between engineering velocity and executive confidence.</p>
+        <p>I manage deployments, validate new features, and rotate on call for a Fortune 100 restaurant chain. I built the monitoring framework that helped cut mean time to resolution by 15%.</p>
       </div>
     </li>
     <li class="xp-item r d1">
@@ -3856,7 +3737,7 @@
         </div>
         <h3>Consultant</h3>
         <div class="org">EY · Digital &amp; Emerging Technologies</div>
-        <p>Embedded across three concurrent client engagements as Lead QE, Performance Engineer, and BA — shipping a 100+ location retail platform, closing a federal cloud with zero audit findings, and load-testing an e-commerce API under production traffic. Rookie of the Year nominee among 100+ peers; 3× Bravo Award recipient.</p>
+        <p>I led quality engineering for an order fulfillment platform that rolled out to 100+ restaurants. On two other engagements, I tested shipping APIs under load and coordinated delivery for a federal cloud project.</p>
       </div>
     </li>
     <li class="xp-item r d2">
@@ -3867,7 +3748,7 @@
         </div>
         <h3>IT Leadership Intern</h3>
         <div class="org">SAP America · IE Business Solutions</div>
-        <p>Coordinated SAFe delivery across Germany, the US, and India alongside the Chief Product Owner — managing ARTs, tracking OKRs, and keeping program increments on schedule. Facilitated design thinking and agile upskilling workshops for 50+ cross-functional professionals spanning product, engineering, and business roles across three continents. UX research contributed to SAP FlexConnect; recognized as SAP Official Challenge Winner.</p>
+        <p>I helped the Chief Product Owner plan releases across three countries, ran design workshops for 50+ participants, and conducted user research that informed SAP FlexConnect.</p>
       </div>
     </li>
   </ol>
@@ -3876,8 +3757,9 @@
 <!-- ================= WORK ================= -->
 <section class="wrap" id="work">
   <div class="kicker r">Selected Work</div>
-  <h2 class="display r d1">What changed because of the work.</h2>
-  <p class="section-intro r">Explore the connection between my role, the workstream, and its outcome. Select a workstream for the story behind the result.</p>
+  <h2 class="display r d1">Client work and results.</h2>
+  <noscript><a href="Umang_Dhawan_Resume_Formal.pdf">Read about my client work in the formal resume (PDF)</a></noscript>
+  <p class="section-intro r">Select a workstream to see what I did, or open all six case studies below the map.</p>
 
   <div class="impact-wrap">
     <div class="impact-map" id="impactMap">
@@ -3895,7 +3777,7 @@
         </div>
 
         <div class="impact-col">
-          <div class="col-header">Workstreams<span class="col-hint">tap to expand ↗</span></div>
+          <div class="col-header">Workstreams<span class="col-hint">Select for details</span></div>
         </div>
 
         <div class="impact-col">
@@ -3906,17 +3788,10 @@
     </div>
     <div class="impact-detail" id="impactDetail" role="region" aria-label="Workstream details" aria-hidden="true" tabindex="-1"></div>
 
-    <!-- Floating hint — lives inside impact-wrap so it lifts above the scrim -->
-    <div class="map-hint" id="mapHint">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/><path d="M13 13l6 6"/></svg>
-      Click in the map
-      <span class="hint-sep"> | </span>
-      <button class="hint-btn" id="hintExpandBtn">expand the list below</button> to view my experience
-    </div>
   </div>
 
   <button class="case-studies-toggle r" id="caseStudiesToggle" aria-expanded="false" aria-controls="caseStudiesBody">
-    Detailed Case Studies
+    All six case studies
     <svg class="cs-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
   </button>
 
@@ -3959,16 +3834,16 @@
       <div class="gh-chart-footer"><span>Contributions across my GitHub work</span><a href="https://github.com/udhawan97?tab=repositories" target="_blank" rel="noopener noreferrer">Browse repositories ↗</a></div>
       <div class="gh-workflow" id="software-factory">
         <div class="factory-heading">
-          <h3>My AI software factory</h3>
+          <div class="factory-title"><h3>My AI software factory</h3></div>
           <span>
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M3 10h14v3a7 7 0 0 1-14 0zM17 11h2a3 3 0 0 1 0 6h-3M2 21h17"/>
               <path d="M7 7c2-2-2-3 0-5m5 5c2-2-2-3 0-5"/>
             </svg>
-            The agents run on Astra. I&nbsp;run&nbsp;on&nbsp;chai.
+            The agents run on Astra. I&nbsp;run&nbsp;on&nbsp;caffeine.
           </span>
         </div>
-        <p>I set product priorities and define the checks each change must pass.</p>
+        <p>I decide what to build and which checks each change must pass. On Astra, three AI agents help me build, test, and review the work.</p>
         <dl>
           <div>
             <dt>
@@ -3978,13 +3853,17 @@
                   <path d="M27 68h90" stroke="#355575" stroke-width="5" stroke-dasharray="2 8"/>
                   <circle cx="22" cy="68" r="2"/><circle cx="122" cy="68" r="2"/>
                 </g>
-                <path d="M29 54l-5-27 35-17 24 7-2 7-22-5-25 13 6 22z"/>
-                <circle cx="29" cy="29" r="7"/><circle cx="29" cy="29" r="2" fill="#b9dcff"/>
-                <circle cx="59" cy="15" r="6"/><circle cx="59" cy="15" r="2" fill="#b9dcff"/>
-                <path d="M24 62v-5q0-5 5-5h12q5 0 5 5v5zM77 16h10v9H77z" fill="#285e9a"/>
-                <path d="M82 25v4m-8 4 4-4h8l4 4" fill="none"/>
-                <rect x="58" y="35" width="48" height="27" rx="4" fill="#154e8b"/>
-                <path d="m74 44-6 5 6 5m16-10 6 5-6 5m-6-12-4 14" stroke="#dceeff" stroke-width="2" fill="none"/>
+                <g class="factory-arm">
+                  <path d="M29 54l-5-27 35-17 24 7-2 7-22-5-25 13 6 22z"/>
+                  <circle cx="29" cy="29" r="7"/><circle cx="29" cy="29" r="2" fill="#b9dcff"/>
+                  <circle cx="59" cy="15" r="6"/><circle cx="59" cy="15" r="2" fill="#b9dcff"/>
+                  <path d="M24 62v-5q0-5 5-5h12q5 0 5 5v5zM77 16h10v9H77z" fill="#285e9a"/>
+                  <path d="M82 25v4m-8 4 4-4h8l4 4" fill="none"/>
+                </g>
+                <g class="factory-code">
+                  <rect x="58" y="35" width="48" height="27" rx="4" fill="#154e8b"/>
+                  <path d="m74 44-6 5 6 5m16-10 6 5-6 5m-6-12-4 14" stroke="#dceeff" stroke-width="2" fill="none"/>
+                </g>
               </svg>
               Elf
             </dt>
@@ -3998,11 +3877,13 @@
                 <path d="M30 28h69M38 23h1m5 0h1m5 0h1"/>
                 <path d="m38 37 2 2 4-5m-6 14 2 2 4-5" stroke="#88e3d1" fill="none"/>
                 <path d="M50 37h18M50 48h13M50 55h9" stroke="#5886b7"/>
-                <path d="m102 44 15 12" stroke="#88bfff" stroke-width="8"/>
-                <path d="m102 44 15 12" stroke="#285e9a" stroke-width="5"/>
-                <circle cx="88" cy="32" r="21" fill="#183f69"/>
-                <circle cx="88" cy="32" r="16" fill="#0d2036" stroke="#5386bd"/>
-                <path d="m80 32 6 6 11-12" stroke="#88e3d1" stroke-width="3" fill="none"/>
+                <g class="factory-lens">
+                  <path d="m102 44 15 12" stroke="#88bfff" stroke-width="8"/>
+                  <path d="m102 44 15 12" stroke="#285e9a" stroke-width="5"/>
+                  <circle cx="88" cy="32" r="21" fill="#183f69"/>
+                  <circle cx="88" cy="32" r="16" fill="#0d2036" stroke="#5386bd"/>
+                  <path class="factory-check" d="m80 32 6 6 11-12" stroke="#88e3d1" stroke-width="3" fill="none"/>
+                </g>
               </svg>
               Mobster
             </dt>
@@ -4012,13 +3893,17 @@
             <dt>
               <svg class="factory-station" viewBox="0 0 144 80" aria-hidden="true">
                 <use href="#factory-belt"/>
-                <path d="m38 21 30-13 30 13v29L68 62 38 50z"/>
-                <path d="m38 21 30 13 30-13-30-13z" fill="#285e9a"/>
-                <path d="m68 34 30-13v29L68 62z" fill="#164675"/>
-                <path d="m49 26 30-13 8 3-30 13v11l-8-3z" fill="#94ceff"/>
-                <path d="m45 45 12 5m-12-1 7 3" stroke="#b6d9ff"/>
-                <circle cx="98" cy="44" r="14" fill="#103841" stroke="#88e3d1"/>
-                <path d="m91 44 5 5 9-10" stroke="#88e3d1" stroke-width="2.6" fill="none"/>
+                <g class="factory-box">
+                  <path d="m38 21 30-13 30 13v29L68 62 38 50z"/>
+                  <path d="m38 21 30 13 30-13-30-13z" fill="#285e9a"/>
+                  <path d="m68 34 30-13v29L68 62z" fill="#164675"/>
+                  <path d="m49 26 30-13 8 3-30 13v11l-8-3z" fill="#94ceff"/>
+                  <path d="m45 45 12 5m-12-1 7 3" stroke="#b6d9ff"/>
+                </g>
+                <g class="factory-seal">
+                  <circle cx="98" cy="44" r="14" fill="#103841" stroke="#88e3d1"/>
+                  <path d="m91 44 5 5 9-10" stroke="#88e3d1" stroke-width="2.6" fill="none"/>
+                </g>
                 <path d="M108 18h9m-4-4 4 4-4 4M24 38h6m-10 5h10" fill="none"/>
               </svg>
               Capo
@@ -4034,8 +3919,8 @@
     </div>
 
     <!-- Featured open-source projects -->
-    <div class="gh-projects">
-      <div class="ghp-head r">
+    <div class="gh-projects" id="projects">
+      <div class="ghp-head">
         <h3>Explore the products</h3>
         <span class="ghp-license">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
@@ -4050,6 +3935,9 @@
         Adding a project: one entry in PROJECTS + one template here.
       -->
       <div class="ghp-grid">
+        <a class="ghp-link primary" href="https://github.com/udhawan97?tab=repositories">Explore my projects on GitHub ↗</a>
+        <a class="ghp-link primary" id="project-orifold" href="https://udhawan97.github.io/Orifold/">Visit Orifold ↗</a>
+        <a class="ghp-link primary" id="project-voyalier" href="https://udhawan97.github.io/Voyalier/">Visit Voyalier ↗</a>
         <!-- Orifold -->
         <template class="ghp-scene" data-project="orifold">
             <div class="ori-scene" aria-hidden="true">
@@ -4498,21 +4386,21 @@
   <div class="wrap">
     <div class="kicker r">Contact</div>
     <h2 class="big r d1">Let's <a href="mailto:umangdhawan97@gmail.com">talk</a>.</h2>
-    <p class="contact-intro r">Working through a complex technology challenge? I’d like to hear what you’re trying to make possible.</p>
+    <p class="contact-intro r">Hiring for a team or working on a similar problem? Email me about the role, the team, or what you’re building.</p>
     <div class="footer-avail r d1" id="footer-avail" aria-live="polite">
       <span class="footer-avail-dot" id="footer-avail-dot"></span>
       <div class="footer-avail-body">
         <span class="footer-avail-text" id="footer-avail-text"></span>
-        <span class="footer-avail-sub">Fastest replies: Email or LinkedIn</span>
+        <span class="footer-avail-sub">Email or connect on LinkedIn</span>
       </div>
     </div>
     <div class="resume-dl r d1">
       <a class="btn dark" href="Umang_Dhawan_Resume_Formal.pdf" download>
-        Formal Resume
+        Formal resume (PDF)
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v13M5 14l7 7 7-7"/><path d="M3 21h18"/></svg>
       </a>
       <a class="btn ghost" href="Umang_Dhawan_Resume_Modern.pdf" download>
-        Modern Resume
+        Modern resume (PDF)
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v13M5 14l7 7 7-7"/><path d="M3 21h18"/></svg>
       </a>
     </div>
@@ -4521,12 +4409,12 @@
       <a href="https://www.linkedin.com/in/umangdhawan97" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a>
       <a href="https://github.com/udhawan97" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>GitHub</a>
     </div>
-    <div class="fine">Product maturity is maintained in each linked repository. <br>· Designed and hand-coded with AI-assisted tooling; no frameworks or trackers. <br>· All content and code © Umang Dhawan.</div>
+    <div class="fine">Product maturity is maintained in each linked repository. <br>· Hand-coded with AI assistance. No frameworks or trackers. <br>· All content and code © Umang Dhawan.</div>
   </div>
 </footer>
 
 <!-- ================= CONTACT FAB ================= -->
-<a id="contact-fab" href="mailto:umangdhawan97@gmail.com" aria-label="Contact Umang">
+<a id="contact-fab" href="mailto:umangdhawan97@gmail.com" aria-label="Contact Umang" inert>
   <span id="fab-dot"></span>
   <span id="fab-label">Say hello</span>
   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
@@ -4553,18 +4441,14 @@
    *  4.  Marquee skill spotlight (highlights chip nearest center)
    *  5.  Section heading word-by-word reveal
    *  6.  Work-row stagger delays
-   *  7.  IntersectionObserver — scroll-triggered entrance + count-up
-   *  8.  Custom cursor (dot + lagging ring, pointer devices only)
-   *  9.  Magnetic buttons
-   *  10. 3-D card tilt (stat + xp-card)
-   *  11. GitHub panel cursor spotlight
+   *  7.  IntersectionObserver — scroll-triggered entrance and motion
+   *  8.  Illustration replay
    *  12. Nav active-link highlight on scroll
    *  13. Nav resume dropdown (keyboard + click)
    *  14. Approach process-strip animation
-   *  15. Resume notice flow
    *  16. Resume download toast
    *  17. Contact FAB (time-of-day: email vs LinkedIn)
-   *  18. Page entrance cleanup (intro-line fade, will-change free)
+   *  18. Page entrance cleanup
    *  19. Impact map (SVG paths, flow dots, workstream expand panel)
    * ══════════════════════════════════════════════════════════════
    */
@@ -4593,75 +4477,27 @@
   };
   document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
 
-  // ── 1b. Theme tip — one-time hint on first scroll ────────────
-  (function () {
-    if (safeStorage.get('theme-tip-shown')) return;
-    const tip = document.getElementById('theme-tip');
-    if (!tip) return;
-    let state = 'idle'; // idle → pending → showing → done
-    let tipTimer;
-
-    function hideTip() {
-      if (state !== 'showing') return;
-      state = 'done';
-      clearTimeout(tipTimer);
-      tip.classList.remove('tip-show');
-      tip.classList.add('tip-hide');
-      tip.setAttribute('aria-hidden', 'true');
-    }
-
-    function showTip() {
-      if (state !== 'pending') return;
-      state = 'showing';
-      safeStorage.set('theme-tip-shown', '1');
-      tip.setAttribute('aria-hidden', 'false');
-
-      // Position centred below the toggle button (after nav expansion settles)
-      const toggle = document.getElementById('theme-toggle');
-      if (toggle) {
-        const tr  = toggle.getBoundingClientRect();
-        const tw  = tip.offsetWidth || 260;
-        const left = Math.max(8, Math.min(
-          tr.left + tr.width / 2 - tw / 2,
-          window.innerWidth - tw - 8
-        ));
-        tip.style.left = left + 'px';
-        tip.style.top  = (tr.bottom + 10) + 'px';
-      }
-
-      tip.classList.add('tip-show');
-      tipTimer = setTimeout(hideTip, 4500);
-    }
-
-    addEventListener('scroll', function onScroll() {
-      if (state === 'idle') {
-        state = 'pending';
-        // Delay so nav expansion animation finishes before we measure the toggle position
-        setTimeout(showTip, 650);
-      } else if (state === 'showing') {
-        hideTip();
-      }
-    }, { passive: true });
-
-    tip.addEventListener('click', hideTip);
-  })();
-
   // ── 2. Scroll progress bar + back-to-top visibility ─────────
   const bar    = document.getElementById('progress');
   const topBtn = document.getElementById('topBtn');
+  const signal = document.querySelector('#signal-thread span');
   let progRaf = 0;
   const updateProgress = () => {
     progRaf = 0;
     const h = document.documentElement;
     const scrollable = h.scrollHeight - h.clientHeight;
-    const progress = scrollable > 0 ? h.scrollTop / scrollable : 0;
+    const y = h.scrollTop;
+    const progress = scrollable > 0 ? y / scrollable : 0;
     bar.style.transform = 'scaleX(' + progress + ')';
-    h.style.setProperty('--scroll-signal', progress.toFixed(4));
-    topBtn.classList.toggle('visible', h.scrollTop > innerHeight * 0.6);
+    signal.style.transform = 'scaleY(' + progress + ')';
+    topBtn.classList.toggle('visible', y > innerHeight * 0.6);
   };
   addEventListener('scroll', () => { if (!progRaf) progRaf = requestAnimationFrame(updateProgress); }, { passive: true });
   updateProgress();
-  topBtn.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+  topBtn.addEventListener('click', () => {
+    document.getElementById('main-content').focus({ preventScroll: true });
+    scrollTo({ top: 0 });
+  });
 
   // ── 3. Marquee — duplicate content for seamless loop ─────────
   const mq = document.getElementById('mq');
@@ -4687,6 +4523,7 @@
     };
     // Only tick while the marquee is actually on-screen (no wasted layout reads)
     new IntersectionObserver(([e]) => {
+      mq.classList.toggle('anim-paused', !e.isIntersecting);
       if (e.isIntersecting) { if (!timer) timer = setInterval(step, 600); }
       else if (timer) { clearInterval(timer); timer = null; }
     }, { threshold: 0 }).observe(marqueeEl);
@@ -4707,151 +4544,41 @@
     el.style.animationDelay = `${i * 150}ms`;
   });
 
-  // ── 7. Scroll reveal + count-up ──────────────────────────────
-  // IntersectionObserver: adds .visible at 20% in-view; also runs eased count-up on [data-count]
+  // ── 7. Scroll reveal ──────────────────────────────────────
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     e.target.classList.add('visible');
-    e.target.querySelectorAll('[data-count]').forEach(el => {
-      const end = +el.dataset.count, dur = 1400;
-      // The real figure is already in the markup, so a no-JS visitor reads the
-      // truth rather than "0%". Only zero it once we're committed to animating.
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        el.textContent = end;
-        return;
-      }
-      el.textContent = '0';
-      const t0 = performance.now();
-      (function tick(t) {
-        const p = Math.min((t - t0) / dur, 1);
-        el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
-        if (p < 1) requestAnimationFrame(tick);
-      })(t0);
-    });
     io.unobserve(e.target);
   }), { threshold: 0.2 });
-  document.querySelectorAll('.r').forEach(el => io.observe(el));
+  document.querySelectorAll('.r, .gh-workflow').forEach(el => io.observe(el));
 
-  // ── 7b. Pause continuous decorative animations while off-screen (perf/battery) ──
-  document.querySelectorAll('.gh-projects').forEach(sec => {
-    new IntersectionObserver(([e]) => {
-      sec.classList.toggle('anim-paused', !e.isIntersecting);
-    }, { threshold: 0 }).observe(sec);
+  // A single visible card should not keep the entire gallery animating.
+  const motionObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => e.target.classList.toggle('anim-paused', !e.isIntersecting));
   });
+  document.querySelectorAll('.ghp-visual, .gh-workflow, .hero-glow').forEach(el => motionObserver.observe(el));
 
-  // ── 8–11. Enhanced interactions ───────────────────────────────
-  const noMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const hasHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-  // ── 8. Custom cursor ── (skipped under reduced-motion: the lagging ring-follow is a continuous motion effect)
-  if (hasHover && !noMotion) {
-    const dot  = Object.assign(document.createElement('div'), { id: 'cur' });
-    const ring = Object.assign(document.createElement('div'), { id: 'cur-ring' });
-    document.body.prepend(ring, dot);
-    // Only now hide the native cursor — if this code never runs, the system
-    // cursor stays visible rather than disappearing with no replacement.
-    document.body.classList.add('cursor-ready');
-    let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
-    let onLink = false, cursorRaf = 0;
-    const setXform = (el, x, y) => { el.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) translate(-50%,-50%)'; };
-    setXform(dot, mx, my); setXform(ring, rx, ry); // avoid first-frame flash at 0,0
-
-    // Animate only while the ring is catching up. The old version kept a 60 FPS
-    // loop alive for the entire visit, even when the pointer was completely still.
-    function renderCursor() {
-      rx += (mx - rx) * 0.13;
-      ry += (my - ry) * 0.13;
-      setXform(ring, rx, ry);
-      if (Math.abs(mx - rx) + Math.abs(my - ry) > 0.15 && !document.hidden) {
-        cursorRaf = requestAnimationFrame(renderCursor);
-      } else {
-        rx = mx; ry = my;
-        setXform(ring, rx, ry);
-        cursorRaf = 0;
-      }
-    }
-    addEventListener('mousemove', e => {
-      mx = e.clientX; my = e.clientY;
-      setXform(dot, mx, my);
-      const nowLink = !!e.target.closest('a,button,[role=button]');
-      if (nowLink !== onLink) { onLink = nowLink; document.body.classList.toggle('on-link', nowLink); }
-      if (!cursorRaf && !document.hidden) cursorRaf = requestAnimationFrame(renderCursor);
-    }, { passive: true });
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden && cursorRaf) {
-        cancelAnimationFrame(cursorRaf);
-        cursorRaf = 0;
-      }
+  // ── 8. Illustration replay ────────────────────────────────
+  // Replay only the illustration, leaving the card, links and focus in place.
+  if (Element.prototype.getAnimations) {
+    document.querySelectorAll('.gh-workflow, .ghp-card').forEach(panel => {
+      const scene = panel.querySelector('.ghp-visual > [aria-hidden="true"]') || panel;
+      const title = panel.querySelector('h4')?.textContent || 'Astra';
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'replay';
+      button.title = `Replay ${title} animation`;
+      button.setAttribute('aria-label', button.title);
+      button.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.5 7M3 5v6h6"/></svg>';
+      if (scene === panel) button.append('Replay');
+      button.addEventListener('click', () => {
+        scene.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+        for (const animation of scene.getAnimations({ subtree: true })) {
+          if (animation.animationName) animation.currentTime = 0;
+        }
+      });
+      panel.querySelector('.factory-title, .ghp-links').append(button);
     });
-  }
-
-  // ── 9. Magnetic buttons ──
-  if (!noMotion && hasHover) {
-    document.querySelectorAll('.btn').forEach(btn => {
-      let r = null, raf = 0, tx = 0, ty = 0;
-      btn.addEventListener('mouseenter', () => { r = btn.getBoundingClientRect(); });
-      btn.addEventListener('mousemove', e => {
-        if (!r) r = btn.getBoundingClientRect();
-        tx = (e.clientX - r.left - r.width  * .5) * .28;
-        ty = (e.clientY - r.top  - r.height * .5) * .38;
-        if (!raf) raf = requestAnimationFrame(() => { raf = 0; btn.style.transform = `translate(${tx}px,${ty}px)`; });
-      }, { passive: true });
-      btn.addEventListener('mouseleave', () => {
-        if (raf) { cancelAnimationFrame(raf); raf = 0; }
-        r = null; btn.style.transform = '';
-      });
-    });
-  }
-
-  // ── 10. 3-D card tilt ──
-  if (!noMotion && hasHover) {
-    document.querySelectorAll('.xp-card, .ghp-card').forEach(card => {
-      let r = null, raf = 0, rx = 0, ry = 0;
-      card.addEventListener('mouseenter', () => {
-        r = card.getBoundingClientRect();
-        // transform tracks instantly; let the CSS-driven box-shadow (:hover) ease in on its own
-        card.style.transition = 'box-shadow .3s var(--ease)';
-      });
-      card.addEventListener('mousemove', e => {
-        if (!r) r = card.getBoundingClientRect();
-        rx = (e.clientX - r.left) / r.width  - .5;
-        ry = (e.clientY - r.top)  / r.height - .5;
-        if (!raf) raf = requestAnimationFrame(() => {
-          raf = 0;
-          card.style.transform = `perspective(700px) rotateX(${-ry*9}deg) rotateY(${rx*9}deg) translateY(-6px) scale(1.018)`;
-        });
-      }, { passive: true });
-      card.addEventListener('mouseleave', () => {
-        if (raf) { cancelAnimationFrame(raf); raf = 0; }
-        r = null;
-        card.style.transition = 'transform .55s var(--ease), box-shadow .55s var(--ease)';
-        card.style.transform  = '';
-      });
-    });
-  }
-
-  // ── 11. GitHub panel cursor spotlight ──
-  if (hasHover) {
-    const gh = document.querySelector('.gh');
-    if (gh) {
-      let r = null, raf = 0, px = 0, py = 0;
-      gh.addEventListener('mouseenter', () => { r = gh.getBoundingClientRect(); });
-      gh.addEventListener('mousemove', e => {
-        if (!r) r = gh.getBoundingClientRect();
-        px = e.clientX - r.left; py = e.clientY - r.top;
-        if (!raf) raf = requestAnimationFrame(() => {
-          raf = 0;
-          gh.style.setProperty('--mx', px + 'px');
-          gh.style.setProperty('--my', py + 'px');
-        });
-      }, { passive: true });
-      gh.addEventListener('mouseleave', () => {
-        if (raf) { cancelAnimationFrame(raf); raf = 0; }
-        r = null;
-        gh.style.setProperty('--mx', '-999px');
-        gh.style.setProperty('--my', '-999px');
-      });
-    }
   }
 
   // ── 13. Nav resume dropdown (click/keyboard, closes on outside click) ──
@@ -4868,10 +4595,14 @@
 
   resumeBtn.addEventListener('click', e => {
     e.stopPropagation();
+    // Safari leaves focus outside the disclosure after a pointer click.
+    resumeBtn.focus({ preventScroll: true });
     setResumeMenu(!resumeDropdown.classList.contains('open'));
   });
   document.addEventListener('click', () => setResumeMenu(false));
-  // Escape closes the menu and returns focus to the trigger (WAI-ARIA menu-button)
+  resumeDropdown.addEventListener('focusout', e => {
+    if (e.relatedTarget && !resumeDropdown.contains(e.relatedTarget)) setResumeMenu(false);
+  });
   resumeDropdown.addEventListener('keydown', e => {
     if (e.key === 'Escape' && resumeDropdown.classList.contains('open')) {
       setResumeMenu(false);
@@ -4893,7 +4624,7 @@
     function expand() { navEl.classList.remove('nav-shrunk'); }
     function shrink() { navEl.classList.add('nav-shrunk'); }
     function shrinkIfIdle() {
-      if (!navEl.matches(':hover') && !navEl.contains(document.activeElement)) shrink();
+      if (!scrolling && !navEl.matches(':hover') && !navEl.contains(document.activeElement)) shrink();
     }
 
     // Coarse or no-hover input has no equivalent of mouseenter, so keep every
@@ -4911,22 +4642,20 @@
 
     // Expand while scrolling; start shrink timer when scroll stops
     addEventListener('scroll', () => {
-      expand();
-      if (!scrolling) scrolling = true;
+      if (!scrolling) expand();
+      scrolling = true;
       clearTimeout(idleTimer);
       idleTimer = setTimeout(onScrollStop, 1100);
     }, { passive: true });
 
     // Hover: expand immediately, shrink on leave (unless still scrolling)
     navEl.addEventListener('mouseenter', expand);
-    navEl.addEventListener('mouseleave', () => {
-      if (!scrolling) shrinkIfIdle();
-    });
+    navEl.addEventListener('mouseleave', shrinkIfIdle);
 
     // Focus inside nav (keyboard nav): keep expanded
     navEl.addEventListener('focusin',  expand);
     navEl.addEventListener('focusout', e => {
-      if (!navEl.contains(e.relatedTarget) && !scrolling) shrinkIfIdle();
+      if (!navEl.contains(e.relatedTarget)) shrinkIfIdle();
     });
   })();
 
@@ -4938,7 +4667,7 @@
     if (!mapEl) return;
 
     const noMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isMobile = () => window.innerWidth < 768;
+    const isMobile = () => window.innerWidth <= 768;
 
     // Both read from WORKSTREAMS (assets/js/work.js) — the same entries that
     // rendered the nodes above and the case studies below, so the map, the
@@ -5109,7 +4838,7 @@
       const tagsHtml = data.tags.map(t => `<span class="impact-tag">${esc(t)}</span>`).join('');
       detailEl.innerHTML = `<div class="impact-detail-inner">
         <div class="impact-detail-outcome">${outcomeText(data.outcome.statement)}</div>
-        <h4 class="impact-detail-title">${esc(data.title)}</h4>
+        <h3 class="impact-detail-title">${esc(data.title)}</h3>
         <p class="impact-detail-desc">${esc(data.desc)}</p>
         <div class="impact-detail-tags">${tagsHtml}</div>
       </div>`;
@@ -5118,6 +4847,7 @@
       // Move focus into the newly revealed panel so keyboard/screen-reader users
       // land on the new content instead of staying on the (now stale) trigger node.
       detailEl.focus({ preventScroll: true });
+      detailEl.scrollIntoView({ block: 'nearest' });
     }
 
     detailEl.setAttribute('aria-hidden', 'true');
@@ -5189,6 +4919,7 @@
     // Pause the SMIL flow-dot animation clock while the map is off-screen (perf/battery)
     if (!noMotion && svgEl && svgEl.pauseAnimations) {
       new IntersectionObserver(([e]) => {
+        svgEl.classList.toggle('anim-paused', !e.isIntersecting);
         try { e.isIntersecting ? svgEl.unpauseAnimations() : svgEl.pauseAnimations(); } catch (_) {}
       }, { threshold: 0 }).observe(mapEl);
     }
@@ -5222,10 +4953,14 @@
       const trigger = window.innerHeight * 0.4;
       let active = null;
       navSections.forEach(s => {
-        if (s.getBoundingClientRect().top <= trigger) active = s.id;
+        const { top, bottom } = s.getBoundingClientRect();
+        if (top <= trigger && bottom > trigger) active = s.id;
       });
       Object.entries(navAnchors).forEach(([id, link]) => {
-        if (link) link.classList.toggle('nav-active', id === active);
+        if (!link || link.classList.contains('nav-active') === (id === active)) return;
+        link.classList.toggle('nav-active', id === active);
+        if (id === active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
       });
     }
     let navRaf = 0;
@@ -5252,67 +4987,6 @@
       });
     }, { threshold: 0.2 });
     pIo.observe(strip);
-  })();
-
-  // ── 15. Resume notice — footer entry triggers notification + pop animation ──
-  (function() {
-    const resumeDl  = document.querySelector('.resume-dl');
-    if (!resumeDl) return;
-    const freshEl   = document.getElementById('resume-fresh');
-    const navBtn    = document.getElementById('resumeBtn');
-    let fired = false;
-    let noticeTimer;
-
-    function onNoticeKeydown(e) {
-      if (e.key === 'Escape') dismissNotice();
-    }
-
-    function dismissNotice() {
-      clearTimeout(noticeTimer);
-      if (freshEl) {
-        freshEl.classList.remove('show');
-        freshEl.classList.add('hide');
-        freshEl.setAttribute('aria-hidden', 'true');
-      }
-      if (navBtn) navBtn.classList.remove('resume-highlight');
-      document.removeEventListener('keydown', onNoticeKeydown);
-    }
-
-    const rIo = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (!e.isIntersecting || fired) return;
-        fired = true;
-
-        // Pop footer buttons
-        resumeDl.querySelectorAll('.btn').forEach(btn => btn.classList.add('pop'));
-        document.addEventListener('keydown', onNoticeKeydown);
-
-        // Pulse nav resume button
-        if (navBtn) {
-          navBtn.classList.remove('resume-highlight');
-          void navBtn.offsetWidth;
-          navBtn.classList.add('resume-highlight');
-        }
-
-        // Show notification
-        if (freshEl) {
-          freshEl.setAttribute('aria-hidden', 'false');
-          freshEl.classList.remove('hide');
-          freshEl.classList.add('show');
-        }
-
-        // Auto-dismiss after 5s if no interaction
-        noticeTimer = setTimeout(dismissNotice, 5000);
-
-        rIo.unobserve(e.target);
-      });
-    }, { threshold: 0.6 });
-    rIo.observe(resumeDl);
-
-    // Clicking a resume download also dismisses the notice
-    document.querySelectorAll('.resume-dl a[download], .resume-dropdown a[download]').forEach(a => {
-      a.addEventListener('click', dismissNotice);
-    });
   })();
 
   // ── 16. Download toast (fires after clicking any resume PDF link) ──
@@ -5403,25 +5077,17 @@
     update();
     setInterval(update, 60000);
 
-    // Reveal FAB after the main hero content, without delaying access to contact.
-    setTimeout(() => fab.classList.add('fab-visible'), 1200);
-
-    // Hide FAB wherever a contact path is already on screen. The hero counts:
-    // it has its own "Get in touch", and on a narrow viewport the FAB lands
-    // directly on top of that button.
+    // Keep the floating control clear of the hero, gallery, and footer.
     const fabHideZones = [
-      document.querySelector('.hero-actions'),
+      document.querySelector('.hero-body'),
       document.querySelector('.gh'),
       document.querySelector('footer')
     ].filter(Boolean);
     if (fabHideZones.length) {
       const hiddenZones = new Set();
       const syncFabVisibility = () => {
-        const shouldHide = hiddenZones.size > 0;
-        fab.style.opacity = shouldHide ? '0' : '';
-        fab.style.pointerEvents = shouldHide ? 'none' : '';
-        // pointer-events:none doesn't stop keyboard activation — also pull it out of tab order
-        if (shouldHide) fab.setAttribute('tabindex', '-1'); else fab.removeAttribute('tabindex');
+        fab.inert = hiddenZones.size > 0;
+        fab.classList.toggle('fab-visible', !fab.inert);
       };
       const obs = new IntersectionObserver(entries => {
         entries.forEach(entry => {
@@ -5434,67 +5100,17 @@
     }
   })();
 
-  // ── 20. Map floating hint + case studies collapsible ──
-  (function() {
-    const noMotion   = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const impactWrap = document.querySelector('.impact-wrap');
-    const mapHint    = document.getElementById('mapHint');
-    const hintBtn    = document.getElementById('hintExpandBtn');
-    const caseToggle = document.getElementById('caseStudiesToggle');
-    const caseBody   = document.getElementById('caseStudiesBody');
+  // ── 20. Case studies disclosure ───────────────────────────
+  const caseToggle = document.getElementById('caseStudiesToggle');
+  const caseBody = document.getElementById('caseStudiesBody');
+  caseToggle.addEventListener('click', () => {
+    const open = caseBody.classList.toggle('open');
+    caseToggle.setAttribute('aria-expanded', String(open));
+    caseBody.setAttribute('aria-hidden', String(!open));
+    caseBody.inert = !open;
+  });
 
-    // Hint: appears 1.5s after impact-wrap enters view
-    if (impactWrap && mapHint) {
-      let hintShown = false;
-      const hintIo = new IntersectionObserver(entries => {
-        entries.forEach(e => {
-          if (e.isIntersecting && !hintShown) {
-            hintShown = true;
-            setTimeout(() => mapHint.classList.add('hint-visible'), noMotion ? 0 : 1500);
-          }
-        });
-      }, { threshold: 0.5 });
-      hintIo.observe(impactWrap);
-    }
-
-    function dismissHint() {
-      if (mapHint && !mapHint.classList.contains('hint-gone')) {
-        mapHint.classList.remove('hint-visible');
-        mapHint.classList.add('hint-gone');
-      }
-    }
-
-    function setCaseStudies(open) {
-      caseBody.classList.toggle('open', open);
-      caseToggle.setAttribute('aria-expanded', String(open));
-      caseBody.setAttribute('aria-hidden', String(!open));
-      caseBody.inert = !open;
-    }
-
-    // Dismiss hint on any map interaction
-    const mapEl = document.getElementById('impactMap');
-    if (mapEl) mapEl.addEventListener('click', dismissHint, { once: true });
-
-    // Hint "expand the list below" button → open case studies + scroll
-    if (hintBtn && caseToggle && caseBody) {
-      hintBtn.addEventListener('click', () => {
-        setCaseStudies(true);
-        dismissHint();
-        setTimeout(() => caseToggle.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 120);
-      });
-    }
-
-    // Case studies toggle button
-    if (caseToggle && caseBody) {
-      caseToggle.addEventListener('click', () => {
-        const open = !caseBody.classList.contains('open');
-        setCaseStudies(open);
-        if (open) dismissHint();
-      });
-    }
-  })();
-
-  // ── 18. Page entrance cleanup — fade intro line, free will-change after animations ──
+  // ── 18. Page entrance cleanup ──
   (function () {
     const noMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -5507,14 +5123,6 @@
       }, 1400);
     }
 
-    // CTA buttons: remove animation fill lock so hover transitions work normally
-    document.querySelectorAll('.hero-actions .btn').forEach(function (el) {
-      el.addEventListener('animationend', function () {
-        el.style.animation = 'none';
-        el.style.opacity   = '';
-        el.style.transform = '';
-      }, { once: true });
-    });
   })();
 </script>
 

@@ -12,10 +12,8 @@
  */
 
 /*
- * Every desc follows one shape a recruiter can scan in seconds:
- * the everyday problem → the value the product creates → the boundary
- * that makes it trustworthy. Honest limits ("never trades", "does not
- * diagnose") stay in. Kept under 300 characters by tests/projects.test.mjs.
+ * Lead with something a person can do. Keep the product's limits in the
+ * description, since the illustrations are decorative and hidden from readers.
  */
 const PROJECTS = [
   {
@@ -26,8 +24,8 @@ const PROJECTS = [
     visualClass: 'ori-visual',
     status: { label: 'Beta', tone: 'beta' },
     lang: { dot: 'swift', label: 'Swift' },
-    desc: 'PDF work scatters sensitive files across utilities and cloud uploads. Orifold turns up to 50 mixed files into one clean, searchable, signed, protected document on your Mac—with no account, upload, or subscription.',
-    tags: ['One PDF workspace', 'Private on Mac', 'OCR + editing', 'Batch + compare'],
+    desc: 'Merge up to 50 files per batch on your Mac. Make scans searchable, sign pages, and password-protect the finished PDF without uploading your documents or creating an account.',
+    tags: ['Mac', 'On-device OCR', 'Visual signatures', 'PDF comparison'],
     site: 'https://udhawan97.github.io/Orifold/',
     source: 'https://github.com/udhawan97/Orifold',
   },
@@ -39,8 +37,8 @@ const PROJECTS = [
     visualClass: 'orb-visual',
     status: { label: 'Stable', tone: 'live' },
     lang: { dot: 'python', label: 'Python' },
-    desc: 'Portfolio dashboards show numbers without explaining what deserves attention. FolioOrb turns holdings, market context, risk, and news into an explainable review with visible data gaps and durable records. It never connects to a brokerage or places trades.',
-    tags: ['Explainable review', 'Data gaps visible', 'Durable records', 'No auto-trading'],
+    desc: 'See what changed in your holdings, compare risk with market news, and keep a record of each review. FolioOrb flags missing data and never connects to a brokerage or places trades.',
+    tags: ['Local dashboard', 'CSV import', 'Risk review', 'No trading'],
     site: 'https://udhawan97.github.io/FolioOrb/',
     source: 'https://github.com/udhawan97/FolioOrb',
   },
@@ -50,8 +48,8 @@ const PROJECTS = [
     icon: 'assets/logos/golavo.svg',
     status: { label: 'Pre-alpha', tone: 'beta' },
     lang: { dot: 'python', label: 'Python' },
-    desc: 'Football forecasts rarely keep receipts. Golavo compares transparent models, locks predictions before kickoff, then uses post-match evidence to score or void them—so disagreement and track record stay visible. No betting or invented certainty.',
-    tags: ['Match cockpit', 'Transparent models', 'Sealed predictions', 'Local-first'],
+    desc: 'Compare football forecasts and see where the models disagree. Lock a prediction before kickoff. After the match, Golavo scores or voids it without rewriting the original. No betting.',
+    tags: ['Model comparison', 'Locked forecasts', 'Result history', 'Local-first'],
     site: 'https://udhawan97.github.io/Golavo/',
     source: 'https://github.com/udhawan97/Golavo',
   },
@@ -61,8 +59,8 @@ const PROJECTS = [
     icon: 'assets/logos/voyalier.svg',
     status: { label: 'Public beta', tone: 'beta' },
     lang: { dot: 'polyglot', label: 'Rust · TypeScript' },
-    desc: 'Trip plans fracture across confirmations, tabs, and notes. Voyalier turns them into a source-linked, reviewable Blueprint that flags logistics gaps and stays useful offline—without an account, telemetry, or required AI.',
-    tags: ['Evidence review', 'Trip Blueprint', 'Offline-ready', 'Consent-first'],
+    desc: 'Turn booking emails and notes into an offline itinerary. Check each detail against its source and spot gaps or overlaps before you travel. No account, telemetry, or AI required.',
+    tags: ['Booking imports', 'Source links', 'Schedule checks', 'Offline access'],
     site: 'https://udhawan97.github.io/Voyalier/',
     source: 'https://github.com/udhawan97/Voyalier',
   },
@@ -73,8 +71,8 @@ const PROJECTS = [
     visualClass: 'pd-visual',
     status: { label: 'Public release', tone: 'paldawn' },
     lang: { dot: 'typescript', label: 'TypeScript' },
-    desc: 'Disease mechanisms are hard to follow across disconnected diagrams. PalDawn turns source-linked explanations into guided 3D journeys across body systems, with evidence beside each step. Educational only—it does not diagnose, and its synthetic systems map is not reviewed anatomy.',
-    tags: ['3D learning voyage', 'Source-linked', 'Mechanism Lens', 'Synthetic map'],
+    desc: 'Follow a disease pathway in 3D or read the text version with sources at each step. The synthetic map and educational content are unreviewed. PalDawn does not diagnose.',
+    tags: ['3D pathways', 'Source links', 'Mechanism Lens', 'Text mode'],
     site: 'https://udhawan97.github.io/PalDawn/',
     source: 'https://github.com/udhawan97/PalDawn',
   },
@@ -85,8 +83,8 @@ const PROJECTS = [
     visualClass: 'cod-visual',
     status: { label: 'Stable', tone: 'live' },
     lang: { dot: 'polyglot', label: 'Python · JS/TS' },
-    desc: 'Code generators can leave you with a project you cannot explain. Codemble maps local code as an explorable galaxy and conventional diagrams, traces change impact, and lights a system only after parser-derived checks prove understanding.',
-    tags: ['Local code maps', 'Nine languages', 'Change impact', 'Proof-based learning'],
+    desc: 'Explore a local codebase as a galaxy or a diagram. Trace what a change could affect, then answer questions based on the actual code to light up each system.',
+    tags: ['Local code maps', 'Nine languages', 'Change impact', 'Code quizzes'],
     site: 'https://udhawan97.github.io/Codemble/',
     source: 'https://github.com/udhawan97/Codemble',
   },
@@ -97,8 +95,8 @@ const PROJECTS = [
     visualClass: 'dus-visual',
     status: { label: 'Public release', tone: 'live' },
     lang: { dot: 'typescript', label: 'TypeScript' },
-    desc: 'Research tools hide how an answer was assembled. Dusori uses only search providers you permit, preserves the evidence trail, and turns quotable passages into an honest brief with citations and visible gaps—stored in ordinary local files.',
-    tags: ['Evidence research', 'Consent-gated', 'Cited briefs', 'Local files'],
+    desc: 'Research a question using only search providers you approve. Follow each citation back to a passage, see what the brief leaves unanswered, and keep the evidence in local files.',
+    tags: ['Source approval', 'Cited briefs', 'Evidence map', 'Local files'],
     site: 'https://udhawan97.github.io/Dusori/',
     source: 'https://github.com/udhawan97/Dusori',
   },
@@ -109,11 +107,11 @@ const PROJECTS = [
     visualClass: 'vidha-visual',
     status: { label: 'Pre-alpha', tone: 'vidha' },
     lang: { dot: 'typescript', label: 'TypeScript' },
-    desc: 'Contingency plans fail when one person becomes unreachable. Vidha is a pre-alpha rehearsal for a recipient-specific document relay, designed around check-ins and human verification without drawing conclusions. Verification, authority, and delivery are not yet implemented.',
-    tags: ['Contingency relay', 'Explicit check-ins', 'Human verification planned', 'Synthetic only'],
-    site: 'https://github.com/udhawan97/Vidha#readme',
+    desc: 'Rehearse a document handoff for each recipient using synthetic data. A missed check-in raises a concern. This local prototype cannot verify people, authorize release, or deliver documents.',
+    tags: ['Local prototype', 'Check-ins', 'Synthetic data', 'No delivery'],
+    site: 'https://udhawan97.github.io/Vidha/',
     siteLabel: 'Read overview',
-    siteAria: 'Read the Vidha project overview',
+    siteAria: 'Read overview of the Vidha prototype',
     source: 'https://github.com/udhawan97/Vidha',
   },
   {
@@ -122,10 +120,10 @@ const PROJECTS = [
     icon: 'assets/logos/nimanto.svg',
     staticIcon: 'assets/logos/nimanto-static.svg',
     visualClass: 'nim-visual',
-    status: { label: 'Public beta', tone: 'nimanto' },
+    status: { label: 'Local beta', tone: 'nimanto' },
     lang: { dot: 'typescript', label: 'TypeScript' },
-    desc: 'Job searches bury evidence beneath opaque matching and sponsorship rumors. Nimanto gives H-1B professionals a private workbench to confirm career facts, inspect role fit, track applications, and approve every external handoff. It never predicts hiring odds or promises sponsorship.',
-    tags: ['Candidate-controlled', 'Explainable fit', 'Local-first', 'Approval-gated'],
+    desc: 'H-1B professionals can confirm career details, see why a role matches, and track applications locally. You approve each external handoff. Nimanto never predicts hiring odds or promises sponsorship.',
+    tags: ['Run from source', 'Role matching', 'Application tracking', 'Manual approval'],
     site: 'https://udhawan97.github.io/Nimanto/',
     source: 'https://github.com/udhawan97/Nimanto',
   },
@@ -136,8 +134,8 @@ const PROJECTS = [
     visualClass: 'nin-visual',
     status: { label: 'Live', tone: 'live' },
     lang: { dot: 'typescript', label: 'TypeScript' },
-    desc: 'Most games are designed to keep you playing. For adults 18+, Nindova offers eight authored browser games with fixed endings, plus a separate self-ending Night Room—all private, offline-ready, and free of accounts, ads, rankings, or telemetry.',
-    tags: ['Eight finite games', 'Separate Night Room', 'Private + offline', 'No rankings or ads'],
+    desc: 'Play eight browser games with fixed endings or wind down in a separate, self-ending Night Room. For adults 18+. Works offline without accounts, ads, public rankings, or telemetry.',
+    tags: ['Eight games', 'Night Room', 'Offline play', '18+'],
     site: 'https://udhawan97.github.io/Nindova/',
     source: 'https://github.com/udhawan97/Nindova',
   },
@@ -190,7 +188,7 @@ function projectCardHtml(project, sceneHtml, index = 0) {
     ? `<span class="ghp-status-sr">Status: ${esc(project.status.label)}</span>`
     : '';
   const siteLabel = project.siteLabel || 'Visit site';
-  const siteAria = project.siteAria || `Visit the ${project.name} website`;
+  const siteAria = project.siteAria || `Visit site for ${project.name}`;
 
   return `<article class="ghp-card r d${delay}" data-project="${esc(project.id)}" id="project-${esc(project.id)}">
           <div class="${visual}" aria-hidden="true">
@@ -216,7 +214,7 @@ function projectCardHtml(project, sceneHtml, index = 0) {
                 ${esc(siteLabel)}
                 ${ICON_ARROW}
               </a>
-              <a class="ghp-link secondary" href="${esc(project.source)}" target="_blank" rel="noopener" aria-label="View ${esc(project.name)} source on GitHub">
+              <a class="ghp-link secondary" href="${esc(project.source)}" target="_blank" rel="noopener" aria-label="Source for ${esc(project.name)} on GitHub">
                 ${ICON_GITHUB}
                 Source
               </a>

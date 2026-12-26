@@ -17,7 +17,7 @@ class Umang:
         self.location = "Chicago, IL"
         self.education = ["M.S. Info Systems (Kelley)", "B.S. Informatics (IU)"]
         self.currently = "putting AI to work past the pilot phase"
-        self.fuel = "curiosity (and probably too much chai)"
+        self.fuel = "curiosity (and probably too much caffeine)"
 
     def superpower(self):
         return "Having the ability to adapt to new platforms and translating 'the build is broken' into language executives act on"
@@ -86,9 +86,10 @@ improve this design in place rather than replacing its visual direction.
 The display type uses Avenir Next where available, with a system-sans fallback.
 The product artwork stays local, and the layout adapts down to 320px. Mobile
 navigation has 44px touch targets, with Products kept in the navigation above
-420px and available through the hero at every width. Outcome captions and role
-text use a larger reading size, with fluid spacing between the hero columns.
-Reduced-motion mode keeps revealed content still and visible. The GitHub
+420px. The hero links directly to the gallery at every width. The Astra diagram
+and product illustrations play once as they come into view, pause offscreen,
+and have individual replay buttons. Reduced-motion mode keeps the artwork
+still and visible and hides replay controls. The GitHub
 section displays a contribution chart from `ghchart.rshah.org` above the product
 gallery. It loads near the viewport without a referrer, scrolls horizontally on
 narrow screens, and keeps a profile link available if the chart cannot load.

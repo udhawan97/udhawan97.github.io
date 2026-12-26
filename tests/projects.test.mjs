@@ -39,7 +39,7 @@ test('visit-site link points at the project site', () => {
   const html = projectCardHtml(project, '');
   assert.match(
     html,
-    /<a class="ghp-link primary" href="https:\/\/udhawan97\.github\.io\/Orifold\/" target="_blank" rel="noopener" aria-label="Visit the Orifold website">/
+    /<a class="ghp-link primary" href="https:\/\/udhawan97\.github\.io\/Orifold\/" target="_blank" rel="noopener" aria-label="Visit site for Orifold">/
   );
 });
 
@@ -47,7 +47,7 @@ test('source link points at the GitHub repo', () => {
   const html = projectCardHtml(project, '');
   assert.match(
     html,
-    /<a class="ghp-link secondary" href="https:\/\/github\.com\/udhawan97\/Orifold" target="_blank" rel="noopener" aria-label="View Orifold source on GitHub">/
+    /<a class="ghp-link secondary" href="https:\/\/github\.com\/udhawan97\/Orifold" target="_blank" rel="noopener" aria-label="Source for Orifold on GitHub">/
   );
 });
 
@@ -148,10 +148,10 @@ test('every project icon file exists', () => {
   }
 });
 
-test('every project links out over https', () => {
+test('each project has distinct links to its Pages site and GitHub repository', () => {
   for (const p of PROJECTS) {
-    assert.match(p.site, /^https:\/\//, `${p.id} site`);
-    assert.match(p.source, /^https:\/\/github\.com\//, `${p.id} source`);
+    assert.equal(p.site, `https://udhawan97.github.io/${p.name}/`);
+    assert.equal(p.source, `https://github.com/udhawan97/${p.name}`);
   }
 });
 
@@ -162,24 +162,24 @@ test('PalDawn is featured with its live Mechanism Lens and safety boundary', () 
   assert.equal(paldawn.source, 'https://github.com/udhawan97/PalDawn');
   assert.deepEqual(
     Array.from(paldawn.tags),
-    ['3D learning voyage', 'Source-linked', 'Mechanism Lens', 'Synthetic map']
+    ['3D pathways', 'Source links', 'Mechanism Lens', 'Text mode']
   );
-  assert.match(paldawn.desc, /Educational only—it does not diagnose/i);
-  assert.match(paldawn.desc, /synthetic systems map is not reviewed anatomy/i);
+  assert.match(paldawn.desc, /educational content.*unreviewed/i);
+  assert.match(paldawn.desc, /synthetic map.*unreviewed/i);
 });
 
 test('Vidha is featured as a pre-alpha local rehearsal, not a release service', () => {
   const vidha = PROJECTS.find((p) => p.id === 'vidha');
   assert.ok(vidha, 'Vidha is missing from the featured builds');
-  assert.equal(vidha.site, 'https://github.com/udhawan97/Vidha#readme');
+  assert.equal(vidha.site, 'https://udhawan97.github.io/Vidha/');
   assert.equal(vidha.siteLabel, 'Read overview');
   assert.equal(vidha.source, 'https://github.com/udhawan97/Vidha');
   assert.deepEqual(
     Array.from(vidha.tags),
-    ['Contingency relay', 'Explicit check-ins', 'Human verification planned', 'Synthetic only']
+    ['Local prototype', 'Check-ins', 'Synthetic data', 'No delivery']
   );
-  assert.match(vidha.desc, /designed around check-ins and human verification without drawing conclusions/);
-  assert.match(vidha.desc, /Verification, authority, and delivery are not yet implemented/);
+  assert.match(vidha.desc, /local prototype/);
+  assert.match(vidha.desc, /synthetic data/);
 });
 
 test('Codemble is featured with its public product and source links', () => {
@@ -189,7 +189,7 @@ test('Codemble is featured with its public product and source links', () => {
   assert.equal(codemble.source, 'https://github.com/udhawan97/Codemble');
   assert.deepEqual(
     Array.from(codemble.tags),
-    ['Local code maps', 'Nine languages', 'Change impact', 'Proof-based learning']
+    ['Local code maps', 'Nine languages', 'Change impact', 'Code quizzes']
   );
 });
 
@@ -200,7 +200,7 @@ test('Dusori is featured with its public product and source links', () => {
   assert.equal(dusori.source, 'https://github.com/udhawan97/Dusori');
   assert.deepEqual(
     Array.from(dusori.tags),
-    ['Evidence research', 'Consent-gated', 'Cited briefs', 'Local files']
+    ['Source approval', 'Cited briefs', 'Evidence map', 'Local files']
   );
 });
 
@@ -211,7 +211,7 @@ test('Nindova is featured with its live product and source links', () => {
   assert.equal(nindova.source, 'https://github.com/udhawan97/Nindova');
   assert.deepEqual(
     Array.from(nindova.tags),
-    ['Eight finite games', 'Separate Night Room', 'Private + offline', 'No rankings or ads']
+    ['Eight games', 'Night Room', 'Offline play', '18+']
   );
 });
 
@@ -222,18 +222,19 @@ test('Nimanto is featured with its public product and source links', () => {
   assert.equal(nimanto.source, 'https://github.com/udhawan97/Nimanto');
   assert.deepEqual(
     Array.from(nimanto.tags),
-    ['Candidate-controlled', 'Explainable fit', 'Local-first', 'Approval-gated']
+    ['Run from source', 'Role matching', 'Application tracking', 'Manual approval']
   );
 });
 
 test('project maturity labels match the current public rollout order', () => {
   const status = Object.fromEntries(PROJECTS.map((p) => [p.id, p.status]));
+  assert.deepEqual({ ...status.orifold }, { label: 'Beta', tone: 'beta' });
   assert.deepEqual({ ...status.folioorb }, { label: 'Stable', tone: 'live' });
   assert.deepEqual({ ...status.golavo }, { label: 'Pre-alpha', tone: 'beta' });
   assert.deepEqual({ ...status.voyalier }, { label: 'Public beta', tone: 'beta' });
   assert.deepEqual({ ...status.codemble }, { label: 'Stable', tone: 'live' });
   assert.deepEqual({ ...status.dusori }, { label: 'Public release', tone: 'live' });
-  assert.deepEqual({ ...status.nimanto }, { label: 'Public beta', tone: 'nimanto' });
+  assert.deepEqual({ ...status.nimanto }, { label: 'Local beta', tone: 'nimanto' });
   assert.deepEqual({ ...status.nindova }, { label: 'Live', tone: 'live' });
   assert.deepEqual({ ...status.paldawn }, { label: 'Public release', tone: 'paldawn' });
   assert.deepEqual({ ...status.vidha }, { label: 'Pre-alpha', tone: 'vidha' });
@@ -275,30 +276,30 @@ test('every description stays concise and layman-readable', () => {
 test('Codemble and Dusori explain their distinct user value without leading on AI', () => {
   const codemble = PROJECTS.find((p) => p.id === 'codemble');
   const dusori = PROJECTS.find((p) => p.id === 'dusori');
-  assert.match(codemble.desc, /maps local code as an explorable galaxy and conventional diagrams/);
-  assert.match(codemble.desc, /parser-derived checks prove understanding/);
+  assert.match(codemble.desc, /local codebase.*galaxy.*diagram/);
+  assert.match(codemble.desc, /questions based on the actual code/);
   assert.doesNotMatch(codemble.desc, /^AI\b/i);
-  assert.match(dusori.desc, /uses only search providers you permit/);
-  assert.match(dusori.desc, /honest brief with citations and visible gaps/);
-  assert.match(dusori.desc, /ordinary local files/);
+  assert.match(dusori.desc, /only search providers you approve/);
+  assert.match(dusori.desc, /citation.*passage.*unanswered/);
+  assert.match(dusori.desc, /local files/);
   assert.doesNotMatch(dusori.desc, /^AI\b/i);
 });
 
 test('PalDawn explains a source-linked mechanism atlas without medical claims', () => {
   const paldawn = PROJECTS.find((p) => p.id === 'paldawn');
-  assert.match(paldawn.desc, /source-linked explanations into guided 3D journeys/);
-  assert.match(paldawn.desc, /evidence beside each step/);
+  assert.match(paldawn.desc, /disease pathway in 3D/);
+  assert.match(paldawn.desc, /sources at each step/);
   assert.match(paldawn.desc, /does not diagnose/);
-  assert.match(paldawn.desc, /synthetic systems map is not reviewed anatomy/);
+  assert.match(paldawn.desc, /synthetic map.*unreviewed/);
   assert.doesNotMatch(paldawn.desc, /\bAI\b/i);
   assert.doesNotMatch(paldawn.desc, /\b(?:treatment|cure|triage)\b/i);
 });
 
 test('Vidha explains a bounded relay without claiming unimplemented human verification', () => {
   const vidha = PROJECTS.find((p) => p.id === 'vidha');
-  assert.match(vidha.desc, /pre-alpha rehearsal for a recipient-specific document relay/);
-  assert.match(vidha.desc, /designed around check-ins and human verification without drawing conclusions/);
-  assert.match(vidha.desc, /Verification, authority, and delivery are not yet implemented/);
+  assert.match(vidha.desc, /document handoff for each recipient/);
+  assert.match(vidha.desc, /missed check-in raises a concern/);
+  assert.match(vidha.desc, /cannot verify people, authorize release, or deliver documents/);
   assert.doesNotMatch(vidha.desc, /\bAI\b/i);
   assert.doesNotMatch(vidha.desc, /\b(?:death|dead|estate)\b/i);
 });
@@ -326,10 +327,17 @@ test('the product examples link to the matching rendered cards', () => {
   }
 });
 
+test('the hero reaches the gallery directly and offers a fallback before rendering', () => {
+  const html = readIndex();
+  assert.match(html, /href="#projects">Explore my products/);
+  assert.match(html, /class="gh-projects" id="projects">[\s\S]*?class="ghp-grid">\s*<a [^>]*href="https:\/\/github.com\/udhawan97\?tab=repositories"/);
+});
+
 test('the factory diagram keeps the agent roles and feedback readable without graphics', () => {
   const workflow = readIndex().match(/id="software-factory">([\s\S]*?class="factory-feedback">[\s\S]*?)<\/p>/)?.[1];
   assert.ok(workflow, 'missing factory workflow');
   const text = workflow.replace(/<svg\b[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  assert.match(text.replaceAll('&nbsp;', ' '), /The agents run on Astra\. I run on caffeine\./);
   assert.match(text, /Elf [^.]*tests/i);
   assert.match(text, /Mobster [^.]*verifies/i);
   assert.match(text, /Capo [^.]*reviews/i);
@@ -386,67 +394,69 @@ test('Nimanto icon opens five petals once and provides a still reduced-motion tw
 
 test('Orifold explains one private document workflow instead of leading on local AI', () => {
   const orifold = PROJECTS.find((p) => p.id === 'orifold');
-  assert.match(orifold.desc, /turns up to 50 mixed files into one clean, searchable, signed, protected document/);
+  assert.match(orifold.desc, /up to 50 files per batch/);
   assert.match(orifold.desc, /on your Mac/);
-  assert.match(orifold.desc, /no account, upload, or subscription/);
+  assert.match(orifold.desc, /searchable.*sign pages.*password-protect/);
+  assert.match(orifold.desc, /without uploading.*or creating an account/);
   assert.doesNotMatch(orifold.desc, /\bAI\b/i);
   assert.deepEqual(
     Array.from(orifold.tags),
-    ['One PDF workspace', 'Private on Mac', 'OCR + editing', 'Batch + compare']
+    ['Mac', 'On-device OCR', 'Visual signatures', 'PDF comparison']
   );
 });
 
 test('FolioOrb explains evidence-led decisions without invented performance claims', () => {
   const folioorb = PROJECTS.find((p) => p.id === 'folioorb');
-  assert.match(folioorb.desc, /turns holdings, market context, risk, and news into an explainable review/);
-  assert.match(folioorb.desc, /visible data gaps and durable records/);
+  assert.match(folioorb.desc, /holdings.*risk.*market news/);
+  assert.match(folioorb.desc, /record of each review.*missing data/);
   assert.match(folioorb.desc, /never connects to a brokerage or places trades/);
   assert.doesNotMatch(folioorb.desc, /\bAI\b/i);
   assert.deepEqual(
     Array.from(folioorb.tags),
-    ['Explainable review', 'Data gaps visible', 'Durable records', 'No auto-trading']
+    ['Local dashboard', 'CSV import', 'Risk review', 'No trading']
   );
 });
 
 test('Golavo explains accountable forecasting instead of leading on local AI', () => {
   const golavo = PROJECTS.find((p) => p.id === 'golavo');
-  assert.match(golavo.desc, /compares transparent models/);
-  assert.match(golavo.desc, /locks predictions before kickoff/);
-  assert.match(golavo.desc, /post-match evidence to score or void them/);
-  assert.match(golavo.desc, /track record stay visible/);
+  assert.match(golavo.desc, /models disagree/);
+  assert.match(golavo.desc, /prediction before kickoff/);
+  assert.match(golavo.desc, /After the match.*scores or voids/);
+  assert.match(golavo.desc, /without rewriting the original.*No betting/);
   assert.doesNotMatch(golavo.desc, /\bAI\b/i);
   assert.deepEqual(
     Array.from(golavo.tags),
-    ['Match cockpit', 'Transparent models', 'Sealed predictions', 'Local-first']
+    ['Model comparison', 'Locked forecasts', 'Result history', 'Local-first']
   );
 });
 
 test('Voyalier explains reviewed travel readiness instead of leading on local AI', () => {
   const voyalier = PROJECTS.find((p) => p.id === 'voyalier');
-  assert.match(voyalier.desc, /Trip plans fracture across confirmations, tabs, and notes/);
-  assert.match(voyalier.desc, /source-linked, reviewable Blueprint/);
-  assert.match(voyalier.desc, /flags logistics gaps and stays useful offline/);
+  assert.match(voyalier.desc, /booking emails and notes/);
+  assert.match(voyalier.desc, /detail against its source/);
+  assert.match(voyalier.desc, /offline itinerary.*gaps or overlaps/);
+  assert.match(voyalier.desc, /No account, telemetry, or AI required/);
   assert.doesNotMatch(voyalier.desc, /^AI\b/i);
   assert.deepEqual(
     Array.from(voyalier.tags),
-    ['Evidence review', 'Trip Blueprint', 'Offline-ready', 'Consent-first']
+    ['Booking imports', 'Source links', 'Schedule checks', 'Offline access']
   );
 });
 
 test('Nindova explains its separate finite House and Night loops without reward claims', () => {
   const nindova = PROJECTS.find((p) => p.id === 'nindova');
   assert.match(nindova.desc, /For adults 18\+/);
-  assert.match(nindova.desc, /eight authored browser games with fixed endings/);
-  assert.match(nindova.desc, /separate self-ending Night Room/);
-  assert.match(nindova.desc, /free of accounts, ads, rankings, or telemetry/);
+  assert.match(nindova.desc, /eight browser games with fixed endings/);
+  assert.match(nindova.desc, /separate, self-ending Night Room/);
+  assert.match(nindova.desc, /without accounts, ads, public rankings, or telemetry/);
   assert.doesNotMatch(nindova.desc, /improves? sleep|dopamine|memory/i);
 });
 
 test('Nimanto explains candidate control without promising employment or sponsorship', () => {
   const nimanto = PROJECTS.find((p) => p.id === 'nimanto');
-  assert.match(nimanto.desc, /H-1B professionals a private workbench/);
-  assert.match(nimanto.desc, /confirm career facts, inspect role fit, track applications/);
-  assert.match(nimanto.desc, /approve every external handoff/);
+  assert.match(nimanto.desc, /H-1B professionals.*locally/);
+  assert.match(nimanto.desc, /confirm career details.*why a role matches.*track applications/);
+  assert.match(nimanto.desc, /approve each external handoff/);
   assert.match(nimanto.desc, /never predicts hiring odds or promises sponsorship/);
   assert.doesNotMatch(nimanto.desc, /auto-apply|guaranteed|legal advice/i);
 });
@@ -709,8 +719,8 @@ test('the stacked About layout releases the portrait before copy can cross it', 
 
 test('index.html loads the project data before the main script needs the cards', () => {
   const html = readFileSync(join(root, 'index.html'), 'utf8');
-  const dataScript = html.indexOf('assets/js/projects.js');
-  const observesCards = html.indexOf("'.xp-card, .ghp-card'");
+  const dataScript = html.indexOf('<script src="assets/js/projects.js"></script>');
+  const observesCards = html.indexOf("document.querySelectorAll('.gh-workflow, .ghp-card')");
   assert.notEqual(dataScript, -1, 'index.html does not load assets/js/projects.js');
   assert.notEqual(observesCards, -1, 'the main script no longer queries .ghp-card');
   assert.ok(
