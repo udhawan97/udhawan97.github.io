@@ -1356,6 +1356,92 @@
   }
 
   /* ── 14b. GitHub — featured open-source project cards (live inside dark panel) ── */
+  /* A sample from the newsletter, distinct from the app gallery. */
+  .lesson { overflow-wrap: anywhere; position: relative; margin-top: 44px; scroll-margin-top: 96px; }
+  .lesson-heading { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 16px; }
+  .lesson-label {
+    display: flex; align-items: center; gap: 9px;
+    font: 12px/1.5 var(--font-mono); color: #a3ccff; letter-spacing: .09em; text-transform: uppercase;
+  }
+  .lesson h3 { margin: 8px 0; font-size: clamp(23px, 3.5vw, 34px); letter-spacing: -.035em; }
+  .gh .lesson p { color: #c2cad5; margin: 0; text-wrap: pretty; max-width: none; }
+  .lesson a {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+    color: #a3ccff; font-size: 14px; font-weight: 600;
+  }
+  .lesson a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+  .lesson-heading p { grid-column: 1 / -1; }
+  .lesson-library { grid-area: 1 / 2; border-radius: 99px; padding: 0 16px; border: 1px solid #40547f; }
+  .lesson-example {
+    display: grid; grid-template-columns: 40% minmax(0, 1fr);
+    margin-top: 22px; border: 1px solid #314258; border-radius: 20px;
+    background: #101419; overflow: hidden;
+  }
+  .print-shop {
+    display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 290px;
+    background:
+      radial-gradient(ellipse, #265c9a88, transparent 75%),
+      linear-gradient(#79bcff0d 1px, transparent 1px) center / 28px 28px,
+      linear-gradient(90deg, #79bcff0d 1px, transparent 1px) center / 28px 28px,
+      linear-gradient(130deg, #122b49, #081422);
+  }
+  .print-shop svg { width: 100%; height: 100%; max-height: 310px; margin: auto; }
+  .print-shop figcaption {
+    padding: 0 8px 18px; color: #cae5ff; text-align: center;
+    font: 12px/1.4 var(--font-mono); letter-spacing: .03em;
+  }
+  .print-first { transform: translate(110px, 25px) rotate(-6deg); }
+  .print-extra { transform: translate(110px, 25px) rotate(6deg); }
+  .print-first, .print-extra { transform-origin: 80px 102px; }
+  .lesson-example:has(#retry-new:checked) .print-extra { transform: translate(186px, 25px) rotate(6deg); }
+  .lesson-example:has(#retry-new:checked) .print-first { transform: translate(34px, 25px) rotate(-6deg); }
+  .lesson-example:has(#retry-same:checked) .print-first,
+  .lesson-example:has(#retry-same:checked) .print-extra { transform: translate(110px, 25px); }
+  @media (prefers-reduced-motion: no-preference) {
+    .print-first, .print-extra { transition: transform .42s var(--ease-out); }
+  }
+  .lesson-text { padding: 28px 32px 12px; }
+  .lesson-text h4 { font-size: clamp(21px, 2.7vw, 27px); letter-spacing: -.025em; margin: 0 0 10px; }
+  .lesson fieldset { min-width: 0; margin: 14px 0 6px; border: 0; padding: 0; }
+  .lesson legend { font-size: 15px; font-weight: 600; line-height: 1.5; padding: 0; }
+  .retry-choices { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .retry-choices label {
+    display: flex; flex: 1 1 6em; align-items: center; gap: 9px; cursor: pointer;
+    border-radius: 10px; padding: 10px 14px; min-height: 46px;
+    border: 1px solid #44546a; background: #182230; font-size: 15px; font-weight: 600;
+  }
+  .retry-choices input { width: 16px; height: 16px; flex: none; accent-color: #85c4ff; color-scheme: dark; }
+  .retry-choices label:is(:hover, :has(:checked)) { background: #17345a; border-color: #83bdff; }
+  .retry-choices label:has(:focus-visible) { outline: 2px solid #95c8ff; outline-offset: 3px; }
+  .gh .lesson-answer p { margin-top: 16px; border-left: 2px solid #78acfa; padding-left: 14px; }
+  .lesson-answer strong { color: #fff; }
+  .retry-same, .retry-new,
+  .lesson-example:has(:checked) .retry-start { display: none; }
+  .lesson-example:has(#retry-same:checked) .retry-same,
+  .lesson-example:has(#retry-new:checked) .retry-new { display: block; }
+  @media (max-width: 880px) {
+    .lesson-example { grid-template-columns: minmax(0, 1fr); }
+    .print-shop { min-height: 0; height: clamp(194px, 54vw, 270px); }
+    .print-shop figcaption { padding-bottom: 12px; }
+    .lesson-text { padding: 20px 18px 10px; }
+  }
+  @media (max-width: 640px) {
+    .lesson { margin-top: 32px; }
+    .lesson-heading { display: block; }
+    .lesson-library { border: 0; padding: 0; }
+    .lesson-example { margin-top: 8px; }
+    .lesson-text { padding: 18px 26px 8px 16px; }
+    .retry-choices { gap: 8px; }
+    .retry-choices label { padding: 10px 7px; gap: 6px; font-size: 14px; justify-content: center; }
+  }
+  @media (max-width: 340px) {
+    .lesson-text { padding-left: 12px; }
+    .retry-choices label { padding-inline: 4px; gap: 4px; }
+  }
+  @supports not selector(:has(*)) {
+    .retry-choices { display: none; }
+    .lesson-answer .retry-same { display: block; }
+  }
   .gh-projects { margin-top: 44px; position: relative; scroll-margin-top: 96px; }
   .ghp-visual > [aria-hidden="true"] { scroll-margin-top: 96px; }
   .ghp-head {
@@ -3404,8 +3490,8 @@
   .ev-n { font-size: 30px; }
   .ev-t { font-size: 14px; }
   .ev-src { font-size: 12px; line-height: 1.5; }
-  .practice-bridge { display: grid; grid-template-columns: .8fr 1.2fr 1.2fr; gap: 28px; margin-top: 56px; padding-top: 26px; border-top: 1px solid var(--line); position: relative; z-index: 1; }
-  .practice-intro { font-size: 17px; line-height: 1.5; color: var(--ink-2); }
+  .practice-bridge { display: grid; grid-template-columns: .62fr 1fr 1fr 1.12fr; gap: 28px; margin-top: 56px; padding-top: 26px; border-top: 1px solid var(--line); position: relative; z-index: 1; }
+  .practice-intro { font-size: 17px; font-weight: 400; line-height: 1.5; color: var(--ink-2); }
   .practice-intro strong { color: var(--ink); font-weight: 600; }
   .practice-link { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 2px 0 10px; border-radius: 4px; }
   .practice-label { font: 10px/1.5 var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-2); }
@@ -3422,10 +3508,11 @@
     header.hero .sub { max-width: 620px; }
     .evidence-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
     .evidence-list li:nth-last-child(-n+2) { border-bottom: 0; }
-    .practice-bridge { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 980px) {
+    .practice-bridge { grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .practice-intro { grid-column: 1 / -1; }
     .practice-intro br { display: none; }
-    .practice-intro strong::before { content: " "; }
   }
   @media (max-width: 540px) {
     header.hero { padding-top: 96px; padding-bottom: 20px; }
@@ -3439,10 +3526,12 @@
     .evidence { padding: 22px; }
     .evidence-list { grid-template-columns: 1fr; }
     .evidence-list li:nth-last-child(2) { border-bottom: 1px solid var(--line); }
-    .practice-bridge { grid-template-columns: 1fr; gap: 22px; margin-top: 36px; }
-    .practice-link + .practice-link { border-top: 1px solid var(--line); padding-top: 22px; }
     .section-intro { margin-top: -12px; font-size: 16px; }
     .gh .product-intro { font-size: 16px; }
+  }
+  @media (max-width: 740px) {
+    .practice-bridge { grid-template-columns: 1fr; gap: 18px; margin-top: 36px; }
+    .practice-link + .practice-link { border-top: 1px solid var(--line); padding-top: 18px; }
   }
 </style>
 <noscript><style>
@@ -3576,10 +3665,11 @@
     </ul>
    </aside>
   </div>
-  <div class="practice-bridge" aria-label="Two sides of my practice">
-    <p class="practice-intro">One practice.<br><strong>Two perspectives.</strong></p>
-    <a href="#experience" class="practice-link"><span class="practice-label">Inside organizations</span><span class="practice-title">From SAP to EY Studio+ <span aria-hidden="true">↗</span></span><span class="practice-copy">My roles in product delivery, cloud reliability, and AI strategy.</span></a>
-    <a href="#github" class="practice-link"><span class="practice-label">Building independently</span><span class="practice-title">How I build with AI <span aria-hidden="true">↗</span></span><span class="practice-copy">The problems I start with and the checks I run before shipping.</span></a>
+  <div class="practice-bridge">
+    <h2 class="practice-intro">Where my<br> <strong>work lands.</strong></h2>
+    <a href="#experience" class="practice-link"><span class="practice-label">For client teams</span><span class="practice-title">From SAP to EY Studio+ <span aria-hidden="true">↗</span></span><span class="practice-copy">I help teams catch risks before release and recover faster on call.</span></a>
+    <a href="#github" class="practice-link"><span class="practice-label">For everyday users</span><span class="practice-title">How I build with AI <span aria-hidden="true">↗</span></span><span class="practice-copy">I build tools for problems I run into and share the code so others can adapt them.</span></a>
+    <a href="#learnings-via-graphics" class="practice-link"><span class="practice-label">For curious readers</span><span class="practice-title">Learnings via Graphics <span aria-hidden="true">↗</span></span><span class="practice-copy">I turn technical decisions into illustrated puzzles. Try one about a missing reply.</span></a>
   </div>
 </header>
 
@@ -3922,6 +4012,78 @@
         </p>
       </div>
     </div>
+
+    <article class="lesson" id="learnings-via-graphics" aria-labelledby="lesson-title">
+      <div class="lesson-heading">
+        <div>
+          <span class="lesson-label">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 3h12v12a2 2 0 0 0 2 2H4a2 2 0 0 1-2-2zM14 6h4v9a2 2 0 0 1-2 2M5 7h6M5 10h6M5 13h3"/>
+            </svg>
+            Visual newsletter
+          </span>
+          <h3 id="lesson-title">Learnings via Graphics</h3>
+        </div>
+        <p>I use illustrated puzzles to explain engineering, science and money. Readers can test an idea before they learn its name.</p>
+        <a class="lesson-library" href="https://github.com/udhawan97/learnings-via-graphics" target="_blank" rel="noopener noreferrer">Browse the library <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="lesson-example">
+        <figure class="print-shop" aria-hidden="true">
+          <svg viewBox="0 0 380 254" fill="none">
+            <defs>
+              <linearGradient id="print-sky" x2="0" y2="1">
+                <stop stop-color="#174b91"/><stop offset=".54" stop-color="#66bdf2"/><stop offset="1" stop-color="#ffe0a8"/>
+              </linearGradient>
+              <pattern id="print-windows" width="5" height="7" patternUnits="userSpaceOnUse">
+                <path d="M1 1h2v3H1z" fill="#98d4ef"/>
+              </pattern>
+              <g id="chicago-print">
+                <path fill="#041021" opacity=".4" d="M-3 5h168v208H-3z"/>
+                <path fill="#fff6de" d="M0 0h160v204H0z"/>
+                <path fill="url(#print-sky)" d="M8 8h144v125H8z"/>
+                <circle cx="107" cy="69" r="32" fill="#ffd497"/>
+                <path d="M8 60h21l7-4h18M82 27h21l6-3h24m-16 27h35M8 84h144" stroke="#fff4d7" opacity=".66"/>
+                <path d="M60 46q4-1 7 3 2-5 6-5m-9 12q3-1 6 2 2-4 5-4" stroke="#143d6e" stroke-width="1.6"/>
+                <path fill="#497a9c" d="M8 92h12V77h9v14h8V68h12v30h10V85h12V75h6v14h11V66h9v14h13V57h10v30h8v-8h12v12h12v39H8z"/>
+                <path fill="#174676" d="M8 117V80h9v16h9V60h11v29h19V70h6v18h10V69h3V56h5v13h4v31h15V80h9v20h12V66h9v38h14V91h19v41H8z"/>
+                <path fill="#081e3e" d="M8 130V99h15v13h6V88h7V61h5V41h13v27h6v35h8V86h13v26h6V99h9V86h11v32h9l5-68h12l5 57h4V81h10v52H8z"/>
+                <path d="M43 42V20m9 22V20m70 33V34m10 19V34" stroke="#081e3e" stroke-width="1.8"/>
+                <path d="m121 52 13 17-15 18 17 17m-3-52-13 17 15 18-18 17" stroke="#578eb1"/>
+                <path fill="url(#print-windows)" d="M42 45h10v47H42zM28 64h6v19h-6zM70 88h9v20h-9zM98 91h7v21h-7z"/>
+                <path fill="#3382b4" d="M8 127h144v41H8z"/>
+                <path fill="#144a7b" d="M8 128h144v6h-16l-8 12h-6l-5-10h-14l-4 5h-7l-9-8H69l-8 9H50l-5 16-6-14h-7l-6-11H8z"/>
+                <path d="M8 129h144M17 138h25m5 10h28m-66 3h24m44-7h11m-30 14h62m-88 4h18m73-11h29m-23-9h20" stroke="#83d5ec" stroke-width="1.5"/>
+                <path fill="#fff2c8" d="m100 134-12 17h12zm2 3 7 14h-7zm-17 16h28l-5 3H89z"/>
+                <text x="82" y="191" font-size="16" font-weight="800" letter-spacing="4" fill="#143e6b" text-anchor="middle">CHICAGO</text>
+              </g>
+            </defs>
+            <use class="print-extra" href="#chicago-print"/>
+            <use class="print-first" href="#chicago-print"/>
+          </svg>
+          <figcaption>
+            <span class="retry-start">Print order · 15 posters</span>
+            <span class="retry-same">1 order · 15 posters</span>
+            <span class="retry-new">Up to 30 posters</span>
+          </figcaption>
+        </figure>
+        <div class="lesson-text">
+          <h4>One order or two?</h4>
+          <p>A print shop saves your order for 15 posters, but its reply gets lost. The shop remembers each order key for 24 hours.</p>
+          <fieldset>
+            <legend>Five minutes later, which key should the app use to retry?</legend>
+            <div class="retry-choices">
+              <label><input type="radio" name="retry" autocomplete="off" id="retry-same">Same key</label>
+              <label><input type="radio" name="retry" autocomplete="off" id="retry-new">New key</label>
+            </div>
+          </fieldset>
+          <div class="lesson-answer" role="status" aria-atomic="true">
+            <p class="retry-same"><strong>One order, 15 posters.</strong> The shop uses the original <em>idempotency key</em> to return your receipt without printing twice.</p>
+            <p class="retry-new"><strong>You could get 30 posters.</strong> A new key can look like a second order. Reusing the original key tells the shop to find the first receipt.</p>
+          </div>
+          <a href="https://github.com/udhawan97/learnings-via-graphics/blob/main/issues/2026-12-23.md" target="_blank" rel="noopener noreferrer">Try both puzzles <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </article>
 
     <!-- Featured open-source projects -->
     <div class="gh-projects" id="projects">
@@ -5108,5 +5270,31 @@
   })();
 </script>
 
+<script>
+  // Self-hosted Web Vitals. Leave empty until the collector's logging is verified.
+  (() => {
+    const vitalsOrigin = '';
+    if (!vitalsOrigin || location.origin !== 'https://udhawan97.github.io' ||
+        location.pathname !== '/' || self !== top || navigator.globalPrivacyControl ||
+        navigator.doNotTrack === '1' || !window.PerformanceObserver) return;
+    if (!/^https:\/\/[a-z0-9.-]+(:\d+)?$/.test(vitalsOrigin) || vitalsOrigin === location.origin) return;
+
+    addEventListener('load', () => {
+      const start = () => {
+        if (document.hidden) return;
+        const script = document.createElement('script');
+        if (!('integrity' in script)) return;
+        script.crossOrigin = 'anonymous';
+        script.referrerPolicy = 'no-referrer';
+        script.fetchPriority = 'low';
+        script.integrity = 'sha384-tbgKJvAC+impRWRn+EUmSnEq7aCv6a27pRhOHIhyO5MnNHlTqDZd7aEloA9lML6b';
+        script.src = vitalsOrigin + '/v1.js';
+        document.head.append(script);
+      };
+      if (window.requestIdleCallback) requestIdleCallback(start, { timeout: 3000 });
+      else setTimeout(start, 500);
+    }, { once: true });
+  })();
+</script>
 </body>
 </html>

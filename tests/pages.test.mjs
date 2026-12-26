@@ -95,3 +95,24 @@ test('both portraits use one smaller WebP with a JPEG fallback', () => {
   assert.equal(webp.toString('ascii', 8, 12), 'WEBP');
   assert.ok(webp.length < readFileSync(join(root, 'assets/headshot.jpg')).length);
 });
+
+test('the homepage links to a working newsletter sample outside the product grid', () => {
+  const sample = html.match(/<article class="lesson" id="learnings-via-graphics"[^>]*>([\s\S]*?)<\/article>/)?.[1];
+  assert.ok(sample);
+  assert.match(html, /class="practice-bridge">[\s\S]*?href="#learnings-via-graphics"[^>]*>[\s\S]*?Learnings via Graphics/);
+  assert.match(sample, /<fieldset>\s*<legend>[^<]+<\/legend>/);
+  assert.match(sample, /class="lesson-answer" role="status" aria-atomic="true"/);
+  const choices = [...sample.matchAll(/<label><input type="radio" name="retry"[^>]* id="([^"]+)">/g)];
+  assert.deepEqual(choices.map(m => m[1]), ['retry-same', 'retry-new']);
+  for (const [, id] of choices) {
+    assert.ok(html.includes(`.lesson-example:has(#${id}:checked) .${id}`));
+    assert.ok(sample.includes(`<p class="${id}">`));
+  }
+  assert.match(sample, /One order, 15 posters[\s\S]*?idempotency key[\s\S]*?could get 30 posters/);
+  assert.equal((sample.match(/href="#chicago-print"/g) || []).length, 2);
+  const repo = 'https://github.com/udhawan97/learnings-via-graphics';
+  assert.deepEqual([...sample.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m => m[1]), [
+    repo, repo + '/blob/main/issues/2026-12-23.md'
+  ]);
+  assert.ok(html.indexOf(sample) < html.indexOf('<div class="ghp-grid">'));
+});
