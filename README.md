@@ -58,6 +58,7 @@ class Umang:
 ├── assets/js/util.js               ← the esc() the two share (loads first)
 ├── assets/headshot.jpg             ← original portrait and fallback
 ├── assets/headshot.webp            ← shared by the header and About section
+├── _vitals/                        ← optional, separately hosted performance collector
 ├── tests/                          ← node --test, zero dependencies
 ├── Umang_Dhawan_Resume_Formal.pdf  ← the serious one (ATS-friendly)
 └── Umang_Dhawan_Resume_Modern.pdf  ← the pretty one (charts! donuts! 📊🍩)
@@ -74,18 +75,16 @@ After replacing the portrait, regenerate its full-resolution WebP copy with
 ### 🧪 Tests
 
 ```bash
-node --test          # no install, no dependencies, no build
+node --test          # Node.js 26.4 as in CI, no install or build
 ```
 
 ### 🎨 Portfolio story
 
-The opening connects two sides of my practice: dependable systems for clients
-and understandable products built independently. It puts my name, a short
-introduction, and selected client outcomes together, with direct paths to both
-kinds of work. The product illustrations retain their individual identities.
-Preserve the blue
-accents, charcoal/light themes, floating navigation, and existing typography;
-improve this design in place rather than replacing its visual direction.
+The opening connects client outcomes, independent products and illustrated
+lessons. A print shop puzzle from [Learnings via Graphics](https://github.com/udhawan97/learnings-via-graphics)
+shows what can happen when an app retries an order after a timeout.
+Keep the ten product illustrations, blue accents, charcoal and light themes,
+floating navigation and existing typography when improving the site.
 
 The display type uses Avenir Next where available, with a system-sans fallback.
 The product artwork stays local, and the layout adapts down to 320px. Mobile
@@ -100,6 +99,61 @@ narrow screens, and keeps a profile link available if the chart cannot load.
 Preview with
 `python3 -m http.server 8765 --bind 127.0.0.1`, then open
 [localhost:8765](http://localhost:8765).
+
+### Self-hosted Web Vitals
+
+**Reporting is off.** The empty `vitalsOrigin` in `index.html` prevents the
+monitor from loading or sending anything. The portfolio works without a server.
+[GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection)
+logs IPs independently for security. This collector cannot change that policy.
+
+The optional collector in [`_vitals/`](./_vitals/) runs separately from Pages.
+It needs Node.js 26.4 or compatible, with built-in SQLite. Keep its database,
+TLS certificates and keys outside the repository in a private directory.
+The server binds to loopback on port 8443 by default. For a local check, run
+these commands with your own TLS files and an empty test database.
+
+```sh
+export VITALS_DB=/private/path/vitals.sqlite
+TLS_CERT=/private/path/cert.pem TLS_KEY=/private/path/key.pem node _vitals/collector.mjs
+```
+
+Run `node _vitals/collector.mjs report` with the same `VITALS_DB` in another
+terminal. There is no public report endpoint. The report groups visits by the
+product grid layout at measurement start, mobile up to 760 CSS pixels and
+desktop above 760. A narrow desktop window can count as mobile.
+
+- The report covers today and the preceding 27 UTC days. Each metric shows
+  its sample count and, after 20 samples, the upper bound of its 75th percentile
+  bucket. LCP uses 100 ms steps, INP 10 ms, CLS 0.01 and TTFB 50 ms. A `>`
+  marks values beyond 100 steps. The service clears older counters on startup
+  and hourly, even without visits.
+- When enabled, the page waits for load and idle time before fetching the
+  pinned script. The first tab hide sends at most one small report. Short
+  visits may be missed. Browser support varies and some visits have no
+  eligible interaction. Missing measurements stay absent. Continue to test
+  scrolling and animation separately.
+- Requests reach the host with network addresses. The collector writes only
+  daily counts by layout, metric and bucket. It has no access log, cookies,
+  session IDs, URLs or IP fields. The browser omits credentials and referrers.
+  The origin check limits browser submissions. External clients can still
+  fabricate samples.
+
+**Before a separate activation**, verify IP retention is disabled across the
+entire collector path, including provider, network, proxy, debug and crash
+logs. Use a dedicated HTTPS origin without redirects, third-party scripts or
+cookies. Configure `HOST` and `PORT` for that server only after verification.
+Check both normal and rejected requests using synthetic data, confirm no
+addresses appear in logs, then update the visitor disclosure, the disabled
+test and the literal `vitalsOrigin` together. Run `node --test` and browser
+checks before publishing. Global Privacy Control and Do Not Track opt out.
+To stop collection immediately, stop the collector and clear the literal.
+
+The collector serves the standard [web-vitals 6.2.3](https://www.npmjs.com/package/web-vitals/v/6.2.3)
+browser build with its [Apache 2.0 license](./_vitals/vendor/LICENSE).
+When changing the client, verify the upstream package integrity, refresh the
+script integrity hash in `index.html` and retest the compressed size and wire
+format. Keep existing bucket meanings stable for stored reports.
 
 ### 🚦 GitHub Pages delivery
 

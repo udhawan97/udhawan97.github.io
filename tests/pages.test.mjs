@@ -95,3 +95,15 @@ test('both portraits use one smaller WebP with a JPEG fallback', () => {
   assert.equal(webp.toString('ascii', 8, 12), 'WEBP');
   assert.ok(webp.length < readFileSync(join(root, 'assets/headshot.jpg')).length);
 });
+
+test('the homepage links to a working newsletter sample outside the product grid', () => {
+  const sample = html.match(/<article class="lesson" id="learnings-via-graphics"[^>]*>([\s\S]*?)<\/article>/)?.[1];
+  assert.ok(sample);
+  assert.match(html, /class="practice-bridge">[\s\S]*?href="#learnings-via-graphics"[^>]*>[\s\S]*?Learnings via Graphics/);
+  assert.match(sample, /<details>\s*<summary>Check your answer<\/summary>[\s\S]*?original key[\s\S]*?idempotency key/);
+  const repo = 'https://github.com/udhawan97/learnings-via-graphics';
+  assert.deepEqual([...sample.matchAll(/href="([^"]+)"/g)].map(m => m[1]), [
+    repo, repo + '/blob/main/issues/2026-12-23.md'
+  ]);
+  assert.ok(html.indexOf(sample) < html.indexOf('<div class="ghp-grid">'));
+});

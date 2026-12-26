@@ -1356,6 +1356,34 @@
   }
 
   /* ── 14b. GitHub — featured open-source project cards (live inside dark panel) ── */
+  /* A sample from the newsletter, distinct from the app gallery. */
+  .lesson {
+    display: grid; grid-template-columns: 1fr 1.25fr; align-items: start;
+    gap: 24px 40px; margin-top: 36px; scroll-margin-top: 96px; position: relative;
+  }
+  .lesson-label { font: 12px/1.5 var(--font-mono); color: #a3ccff; letter-spacing: .08em; text-transform: uppercase; }
+  .lesson h3 { margin: 8px 0 12px; font-size: clamp(22px, 3vw, 28px); letter-spacing: -.025em; }
+  .gh .lesson p { color: #c2cad5; margin: 0; text-wrap: pretty; max-width: none; }
+  .lesson a, .lesson summary { color: #95c8ff; font-size: 15px; font-weight: 600; min-height: 44px; }
+  .lesson a { display: inline-block; text-decoration: underline; text-underline-offset: 4px; padding: 12px 0; }
+  .lesson summary { margin-top: 6px; padding: 12px 0; cursor: pointer; }
+  .lesson details[open] summary { margin-bottom: 8px; }
+  .lesson a:hover, .lesson summary:hover { color: #fff; }
+  .lesson-example {
+    padding: 20px 24px 10px; border: 1px solid rgba(130,171,236,.22);
+    border-radius: 18px; background: #101419;
+  }
+  .lesson-example h4 { font-size: 20px; letter-spacing: -.02em; margin: 0 0 8px; }
+  .lesson-example svg { float: right; width: min(30%, 106px); margin: 0 0 8px 14px; }
+  .lesson-example strong { color: #f5f5f7; }
+  @media (prefers-reduced-motion: no-preference) {
+    .lesson-example:has(details[open]) .poster { animation: printPoster .65s var(--ease-out); }
+    @keyframes printPoster { from { transform: translateY(-22px); opacity: 0; } }
+  }
+  @media (max-width: 880px) {
+    .lesson { grid-template-columns: 1fr; gap: 10px; }
+    .lesson-example { padding: 18px 16px 8px; }
+  }
   .gh-projects { margin-top: 44px; position: relative; scroll-margin-top: 96px; }
   .ghp-visual > [aria-hidden="true"] { scroll-margin-top: 96px; }
   .ghp-head {
@@ -3404,8 +3432,8 @@
   .ev-n { font-size: 30px; }
   .ev-t { font-size: 14px; }
   .ev-src { font-size: 12px; line-height: 1.5; }
-  .practice-bridge { display: grid; grid-template-columns: .8fr 1.2fr 1.2fr; gap: 28px; margin-top: 56px; padding-top: 26px; border-top: 1px solid var(--line); position: relative; z-index: 1; }
-  .practice-intro { font-size: 17px; line-height: 1.5; color: var(--ink-2); }
+  .practice-bridge { display: grid; grid-template-columns: .62fr 1fr 1fr 1.12fr; gap: 28px; margin-top: 56px; padding-top: 26px; border-top: 1px solid var(--line); position: relative; z-index: 1; }
+  .practice-intro { font-size: 17px; font-weight: 400; line-height: 1.5; color: var(--ink-2); }
   .practice-intro strong { color: var(--ink); font-weight: 600; }
   .practice-link { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 2px 0 10px; border-radius: 4px; }
   .practice-label { font: 10px/1.5 var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-2); }
@@ -3422,10 +3450,11 @@
     header.hero .sub { max-width: 620px; }
     .evidence-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
     .evidence-list li:nth-last-child(-n+2) { border-bottom: 0; }
-    .practice-bridge { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 980px) {
+    .practice-bridge { grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .practice-intro { grid-column: 1 / -1; }
     .practice-intro br { display: none; }
-    .practice-intro strong::before { content: " "; }
   }
   @media (max-width: 540px) {
     header.hero { padding-top: 96px; padding-bottom: 20px; }
@@ -3439,10 +3468,12 @@
     .evidence { padding: 22px; }
     .evidence-list { grid-template-columns: 1fr; }
     .evidence-list li:nth-last-child(2) { border-bottom: 1px solid var(--line); }
-    .practice-bridge { grid-template-columns: 1fr; gap: 22px; margin-top: 36px; }
-    .practice-link + .practice-link { border-top: 1px solid var(--line); padding-top: 22px; }
     .section-intro { margin-top: -12px; font-size: 16px; }
     .gh .product-intro { font-size: 16px; }
+  }
+  @media (max-width: 740px) {
+    .practice-bridge { grid-template-columns: 1fr; gap: 18px; margin-top: 36px; }
+    .practice-link + .practice-link { border-top: 1px solid var(--line); padding-top: 18px; }
   }
 </style>
 <noscript><style>
@@ -3576,10 +3607,11 @@
     </ul>
    </aside>
   </div>
-  <div class="practice-bridge" aria-label="Two sides of my practice">
-    <p class="practice-intro">One practice.<br><strong>Two perspectives.</strong></p>
-    <a href="#experience" class="practice-link"><span class="practice-label">Inside organizations</span><span class="practice-title">From SAP to EY Studio+ <span aria-hidden="true">↗</span></span><span class="practice-copy">My roles in product delivery, cloud reliability, and AI strategy.</span></a>
-    <a href="#github" class="practice-link"><span class="practice-label">Building independently</span><span class="practice-title">How I build with AI <span aria-hidden="true">↗</span></span><span class="practice-copy">The problems I start with and the checks I run before shipping.</span></a>
+  <div class="practice-bridge">
+    <h2 class="practice-intro">Where my<br> <strong>work lands.</strong></h2>
+    <a href="#experience" class="practice-link"><span class="practice-label">For client teams</span><span class="practice-title">From SAP to EY Studio+ <span aria-hidden="true">↗</span></span><span class="practice-copy">I help teams catch risks before release and recover faster on call.</span></a>
+    <a href="#github" class="practice-link"><span class="practice-label">For everyday users</span><span class="practice-title">How I build with AI <span aria-hidden="true">↗</span></span><span class="practice-copy">I build tools for problems I run into and share the code so others can adapt them.</span></a>
+    <a href="#learnings-via-graphics" class="practice-link"><span class="practice-label">For curious readers</span><span class="practice-title">Learnings via Graphics <span aria-hidden="true">↗</span></span><span class="practice-copy">I turn technical decisions into illustrated puzzles. Try one about a missing reply.</span></a>
   </div>
 </header>
 
@@ -3922,6 +3954,38 @@
         </p>
       </div>
     </div>
+
+    <article class="lesson" id="learnings-via-graphics" aria-labelledby="lesson-title">
+      <div>
+        <span class="lesson-label">Visual newsletter</span>
+        <h3 id="lesson-title">Learnings via Graphics</h3>
+        <p>I write about engineering, science and money. I start each lesson with a choice so readers can test an idea before they learn its name.</p>
+        <a href="https://github.com/udhawan97/learnings-via-graphics" target="_blank" rel="noopener noreferrer">Browse the newsletter ↗</a>
+      </div>
+      <div class="lesson-example">
+        <svg viewBox="0 0 112 102" fill="none" stroke-linejoin="round" aria-hidden="true">
+          <rect x="26" y="5" width="60" height="31" rx="4" fill="#d5e9ff" stroke="#8fbdf3"/>
+          <path d="M35 14h42m-42 6h22" stroke="#6491c6" stroke-width="2"/>
+          <rect x="5" y="27" width="102" height="44" rx="10" fill="#193961" stroke="#80b8ff" stroke-width="2"/>
+          <circle cx="92" cy="39" r="3" fill="#88e3d1"/>
+          <rect x="16" y="50" width="80" height="12" rx="4" fill="#071528" stroke="#4379b8"/>
+          <g class="poster">
+            <path d="M28 56h56l7 40H21Z" fill="#dcefff" stroke="#80b8ff"/>
+            <path d="M32 61h48l5 29H27Z" fill="#3261a0"/>
+            <circle cx="68" cy="70" r="6" fill="#ffda94"/>
+            <path d="m27 90 18-20 12 12 5-5 23 13Z" fill="#9ddafe"/>
+            <path d="m27 90 11-8 14 5 16-10 17 13Z" fill="#153a6b"/>
+          </g>
+        </svg>
+        <h4>One order or two?</h4>
+        <p>A shop saves your order for 15 posters, but the reply gets lost. It remembers order keys for a day. Five minutes later, do you retry the same order with the original key or a new one?</p>
+        <details>
+          <summary>Check your answer</summary>
+          <p><strong>Reuse the original key.</strong> The shop uses this <em>idempotency key</em> to find the first receipt. A new key could leave you with 30 posters.</p>
+          <a href="https://github.com/udhawan97/learnings-via-graphics/blob/main/issues/2026-12-23.md" target="_blank" rel="noopener noreferrer">Try both print shop puzzles ↗</a>
+        </details>
+      </div>
+    </article>
 
     <!-- Featured open-source projects -->
     <div class="gh-projects" id="projects">
@@ -5108,5 +5172,31 @@
   })();
 </script>
 
+<script>
+  // Self-hosted Web Vitals. Leave empty until the collector's logging is verified.
+  (() => {
+    const vitalsOrigin = '';
+    if (!vitalsOrigin || location.origin !== 'https://udhawan97.github.io' ||
+        location.pathname !== '/' || self !== top || navigator.globalPrivacyControl ||
+        navigator.doNotTrack === '1' || !window.PerformanceObserver) return;
+    if (!/^https:\/\/[a-z0-9.-]+(:\d+)?$/.test(vitalsOrigin) || vitalsOrigin === location.origin) return;
+
+    addEventListener('load', () => {
+      const start = () => {
+        if (document.hidden) return;
+        const script = document.createElement('script');
+        if (!('integrity' in script)) return;
+        script.crossOrigin = 'anonymous';
+        script.referrerPolicy = 'no-referrer';
+        script.fetchPriority = 'low';
+        script.integrity = 'sha384-tbgKJvAC+impRWRn+EUmSnEq7aCv6a27pRhOHIhyO5MnNHlTqDZd7aEloA9lML6b';
+        script.src = vitalsOrigin + '/v1.js';
+        document.head.append(script);
+      };
+      if (window.requestIdleCallback) requestIdleCallback(start, { timeout: 3000 });
+      else setTimeout(start, 500);
+    }, { once: true });
+  })();
+</script>
 </body>
 </html>
